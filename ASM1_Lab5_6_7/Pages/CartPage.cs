@@ -58,14 +58,15 @@ namespace ASM.Pages
 
         public CartPage XoaBackpackKhoiGio()
         {
-            ClickElement(nutXoaBackpack);
+            ClickUntil(nutXoaBackpack, d => d.FindElements(nutXoaBackpack).Count == 0);
             return this;
         }
 
         public InventoryPage TiepTucMuaSam()
         {
-            ClickElement(nutTiepTucMuaSam);
-            wait.Until(d => d.Url.Contains("inventory.html"));
+            ClickUntil(nutTiepTucMuaSam, d =>
+                d.Url.Contains("inventory.html") &&
+                d.FindElements(tieuDeTrang).Any(e => e.Displayed));
             return new InventoryPage(driver);
         }
 

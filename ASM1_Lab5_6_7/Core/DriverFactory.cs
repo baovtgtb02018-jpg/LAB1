@@ -44,6 +44,7 @@ namespace ASM.Core
             if (cfg.Headless)
             {
                 options.AddArgument("--headless=new");
+                options.AddArgument("--disable-gpu");
             }
 
             options.AddArgument($"--window-size={cfg.WindowWidth},{cfg.WindowHeight}");
@@ -58,6 +59,7 @@ namespace ASM.Core
             if (cfg.Headless)
             {
                 options.AddArgument("--headless=new");
+                options.AddArgument("--disable-gpu");
             }
 
             options.AddArgument($"--window-size={cfg.WindowWidth},{cfg.WindowHeight}");

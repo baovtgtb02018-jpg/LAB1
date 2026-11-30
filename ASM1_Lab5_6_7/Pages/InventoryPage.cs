@@ -58,7 +58,7 @@ namespace ASM.Pages
 
         public InventoryPage ThemBackpackVaoGio()
         {
-            ClickElement(nutThemBackpack);
+            ClickUntil(nutThemBackpack, d => d.FindElements(badgeGioHang).Count > 0);
             return this;
         }
 
@@ -75,8 +75,9 @@ namespace ASM.Pages
 
         public CartPage MoGioHang()
         {
-            ClickElement(nutMoGioHang);
-            wait.Until(d => d.Url.Contains("cart.html"));
+            ClickUntil(nutMoGioHang, d =>
+                d.Url.Contains("cart.html") &&
+                d.FindElements(tieuDeTrang).Any(e => e.Displayed && e.Text == "Your Cart"));
             return new CartPage(driver);
         }
     }

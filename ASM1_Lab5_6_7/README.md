@@ -75,10 +75,13 @@ dotnet test -l "console;verbosity=detailed" --logger "trx;LogFileName=TestResult
 
 ---
 
-## 📦 Các phần bổ sung từ thành viên nhóm (`lab5_phần A`, `lab5_phần C`, `lab5_phần D`, `lab6_phần A`, `lab6_phần E`, `lab7_phần B`)
+## 📦 Thư mục từng phần theo chuẩn `lab X_phần X` (`lab5_phần A`..`D`, `lab6_phần A`/`B`/`E`, `lab7_phần B`/`C`/`D`)
 
 ### Lab 5 — Phần A: `lab5_phần A/` (`Lab5.csproj`, `Config/`)
 - Lưu trữ nguyên vẹn phần cấu hình Lab 5 Phần A (`TestConfig.cs`, `ConfigReader.cs`, `appsettings.json`, `README_PHAN_A.md`), được loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab5_phần A\**" />`).
+
+### Lab 5 — Phần B: `lab5_phần B/` (`DriverFactory` đa trình duyệt)
+- Bản gói độc lập của phần đã tích hợp trong framework chính (`Core/DriverFactory.cs`, cấu hình mẫu Chrome/Edge, log chạy thực tế và 4 ảnh minh chứng). Được loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab5_phần B\**" />`).
 
 ### Lab 5 — Phần C: `lab5_phần C/` (`BaseTest` & `ScreenshotHelper`)
 - Thư mục `lab5_phần C/` lưu trữ nguyên vẹn bài cài đặt `SeleniumFramework.Core.BaseTest` (abstract, bọc `try/finally` cho chụp ảnh và `Quit()`/`Dispose()`) và `SeleniumFramework.Utilities.ScreenshotHelper`.
@@ -91,8 +94,17 @@ dotnet test -l "console;verbosity=detailed" --logger "trx;LogFileName=TestResult
 - Lưu trữ nguyên vẹn bài Lab 6 Phần A của thành viên vào thư mục con `lab6_phần A/Lab6SeleniumTests/` (`Lab6SeleniumTests.csproj`, `BaseTest_lab6.cs`, `LoginTests_lab6.cs`, `CartTests_lab6.cs` với `[Category("Smoke")]`, `[Category("Login")]`, `[Category("Cart")]`, `[Category("Slow")]`).
 - Đã loại trừ `lab6_phần A\**` khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab6_phần A\**" />`).
 
+### Lab 6 — Phần B: `lab6_phần B/` (Logging vào `BaseTest` & Song song)
+- Bản gói độc lập của phần đã tích hợp trong framework chính (`Utilities/Log.cs`, `Core/BaseTest.cs`, log chạy có pass/fail `[ERROR]` và 4 ảnh minh chứng). Được loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab6_phần B\**" />`).
+
 ### Lab 6 — Phần E: `lab6_phần E/README.md` (AI sinh Test Case & Thẩm định)
 - Lưu đầy đủ prompt & 5 ca kiểm thử AI sinh cho ô nhập `Postal Code` trên `saucedemo.com` kèm câu `Assert.That` NUnit C# và phân tích 2 ca không dùng được (**Ca 3** kiểm tra định dạng chữ cái mà `saucedemo.com` không có validation; **Ca 5** bịa quy tắc `maxlength <= 10`).
 
 ### Lab 7 — Phần B: `lab7_phần B/README.md` (Chọn lọc & Thẩm định Test Case)
 - Bảng phân loại **GIỮ / BỎ / SỬA** cho 6 test case tính năng giỏ hàng trên `saucedemo.com` và giải thích lý do loại/sửa **TC4** (nút Add to cart đổi sang Remove sau lần click đầu), **TC5** (saucedemo không có trạng thái Out of stock), **TC6** (tối đa chỉ có 6 sản phẩm, không thể thêm 99 sản phẩm).
+
+### Lab 7 — Phần C: `lab7_phần C/` (`CartPage.cs` & `CartTests.cs`)
+- Bản gói độc lập của phần đã tích hợp trong framework chính (`Pages/CartPage.cs`, `Pages/InventoryPage.cs`, `Tests/CartTests.cs`, log build/test và 4 ảnh minh chứng). Được loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab7_phần C\**" />`).
+
+### Lab 7 — Phần D (kèm Phần E): `lab7_phần D/` (`Lab7.csproj`, `BaseTest.cs`, `DebugLab7Tests.cs`, `README.md`)
+- Lưu trữ nguyên vẹn project Lab 7 Phần D (`Debug_PhanD_AssertSaiSoLuongGioHang` trong `DebugLab7Tests.cs`) và tài liệu `README.md` (gồm cả mục **Phần E — Thẩm định & bắt AI trả lời sai** và **Phần D — Debug có AI**). Đã loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab7_phần D\**" />`).
