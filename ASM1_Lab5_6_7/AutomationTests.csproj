@@ -35,15 +35,24 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Compile Remove="Lab 5_Phan C\**" />
-    <EmbeddedResource Remove="Lab 5_Phan C\**" />
-    <None Remove="Lab 5_Phan C\**" />
-    <Compile Remove="LAB5\**" />
-    <EmbeddedResource Remove="LAB5\**" />
-    <None Remove="LAB5\**" />
-    <Compile Remove="LAB6\**" />
-    <EmbeddedResource Remove="LAB6\**" />
-    <None Remove="LAB6\**" />
+    <Compile Remove="lab5_phần A\**" />
+    <EmbeddedResource Remove="lab5_phần A\**" />
+    <None Remove="lab5_phần A\**" />
+    <Compile Remove="lab5_phần C\**" />
+    <EmbeddedResource Remove="lab5_phần C\**" />
+    <None Remove="lab5_phần C\**" />
+    <Compile Remove="lab5_phần D\**" />
+    <EmbeddedResource Remove="lab5_phần D\**" />
+    <None Remove="lab5_phần D\**" />
+    <Compile Remove="lab6_phần A\**" />
+    <EmbeddedResource Remove="lab6_phần A\**" />
+    <None Remove="lab6_phần A\**" />
+    <Compile Remove="lab6_phần E\**" />
+    <EmbeddedResource Remove="lab6_phần E\**" />
+    <None Remove="lab6_phần E\**" />
+    <Compile Remove="lab7_phần B\**" />
+    <EmbeddedResource Remove="lab7_phần B\**" />
+    <None Remove="lab7_phần B\**" />
   </ItemGroup>
 
 </Project>

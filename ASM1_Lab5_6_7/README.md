@@ -75,23 +75,24 @@ dotnet test -l "console;verbosity=detailed" --logger "trx;LogFileName=TestResult
 
 ---
 
-## 📦 Các phần bổ sung từ thành viên nhóm (`Lab 5_Phan C`, `Lab 6_Phan E`, `Lab 7_Phan B`)
+## 📦 Các phần bổ sung từ thành viên nhóm (`lab5_phần A`, `lab5_phần C`, `lab5_phần D`, `lab6_phần A`, `lab6_phần E`, `lab7_phần B`)
 
-### Lab 5 — Phần C: `Lab 5_Phan C/` (`BaseTest` & `ScreenshotHelper`)
-- Thư mục `Lab 5_Phan C/` lưu trữ nguyên vẹn bài cài đặt `SeleniumFramework.Core.BaseTest` (abstract, bọc `try/finally` cho chụp ảnh và `Quit()`/`Dispose()`) và `SeleniumFramework.Utilities.ScreenshotHelper`, kèm ảnh minh chứng `Screenshots_Lab5/Ảnh Lab 5 pass.jpg`, `Screenshots_Lab5/Ảnh Lab 5.1.jpg`.
-- `AutomationTests.csproj` đã cấu hình `<Compile Remove="Lab 5_Phan C\**" />` để giữ nguyên thư mục mà không gây trùng biên dịch khi build/test project chính.
+### Lab 5 — Phần A: `lab5_phần A/` (`Lab5.csproj`, `Config/`)
+- Lưu trữ nguyên vẹn phần cấu hình Lab 5 Phần A (`TestConfig.cs`, `ConfigReader.cs`, `appsettings.json`, `README_PHAN_A.md`), được loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab5_phần A\**" />`).
 
-### Lab 6 — Phần E: `Lab 6_Phan E/README.md` (AI sinh Test Case & Thẩm định)
+### Lab 5 — Phần C: `lab5_phần C/` (`BaseTest` & `ScreenshotHelper`)
+- Thư mục `lab5_phần C/` lưu trữ nguyên vẹn bài cài đặt `SeleniumFramework.Core.BaseTest` (abstract, bọc `try/finally` cho chụp ảnh và `Quit()`/`Dispose()`) và `SeleniumFramework.Utilities.ScreenshotHelper`.
+- `AutomationTests.csproj` đã cấu hình `<Compile Remove="lab5_phần C\**" />` để giữ nguyên thư mục mà không gây trùng biên dịch khi build/test project chính.
+
+### Lab 5 — Phần D (cùng khung Lab 5): `lab5_phần D/` (`LAB5.csproj`, `Data_lab5/users.json`, `Pages_lab5/InventoryPage.cs`, `Tests_lab5/LoginTests.cs`)
+- Lưu trữ nguyên vẹn bài Lab 5 của thành viên vào thư mục con `lab5_phần D/`, được loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab5_phần D\**" />`).
+
+### Lab 6 — Phần A: `lab6_phần A/Lab6SeleniumTests/` (Tổ chức `[Category]` & chạy chọn lọc `--filter`)
+- Lưu trữ nguyên vẹn bài Lab 6 Phần A của thành viên vào thư mục con `lab6_phần A/Lab6SeleniumTests/` (`Lab6SeleniumTests.csproj`, `BaseTest_lab6.cs`, `LoginTests_lab6.cs`, `CartTests_lab6.cs` với `[Category("Smoke")]`, `[Category("Login")]`, `[Category("Cart")]`, `[Category("Slow")]`).
+- Đã loại trừ `lab6_phần A\**` khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab6_phần A\**" />`).
+
+### Lab 6 — Phần E: `lab6_phần E/README.md` (AI sinh Test Case & Thẩm định)
 - Lưu đầy đủ prompt & 5 ca kiểm thử AI sinh cho ô nhập `Postal Code` trên `saucedemo.com` kèm câu `Assert.That` NUnit C# và phân tích 2 ca không dùng được (**Ca 3** kiểm tra định dạng chữ cái mà `saucedemo.com` không có validation; **Ca 5** bịa quy tắc `maxlength <= 10`).
-- Ảnh minh chứng: `Screenshots_Lab6/Ảnh Lab 6.jpg`.
 
-### Lab 7 — Phần B: `Lab 7_Phan B/README.md` (Chọn lọc & Thẩm định Test Case)
+### Lab 7 — Phần B: `lab7_phần B/README.md` (Chọn lọc & Thẩm định Test Case)
 - Bảng phân loại **GIỮ / BỎ / SỬA** cho 6 test case tính năng giỏ hàng trên `saucedemo.com` và giải thích lý do loại/sửa **TC4** (nút Add to cart đổi sang Remove sau lần click đầu), **TC5** (saucedemo không có trạng thái Out of stock), **TC6** (tối đa chỉ có 6 sản phẩm, không thể thêm 99 sản phẩm).
-- Ảnh minh chứng: `Screenshots_Lab7/Ảnh Lab 7.jpg`.
-
-### Lab 5 — Bản bổ sung `LAB5/` (`LAB5.csproj`, `Config_lab5`, `Core_lab5`, `Data_lab5`, `Pages_lab5`, `Tests_lab5`, `Utilities_lab5`)
-- Lưu trữ nguyên vẹn bài `LAB5` của thành viên vào thư mục con `LAB5/`, được loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="LAB5\**" />`) để không xung đột khi build/test project chính.
-
-### Lab 6 — Phần A: `LAB6/Lab6SeleniumTests/` (Tổ chức `[Category]` & chạy chọn lọc `--filter`)
-- Lưu trữ nguyên vẹn bài `LAB6` của thành viên vào thư mục con `LAB6/Lab6SeleniumTests/` (`Lab6SeleniumTests.csproj`, `BaseTest_lab6.cs`, `LoginTests_lab6.cs`, `CartTests_lab6.cs` với các nhóm `[Category("Smoke")]`, `[Category("Login")]`, `[Category("Cart")]`, `[Category("Slow")]`) cùng 2 ảnh chạy `--filter "Category=Smoke"` và `--filter "Category!=Slow"` trong `Screenshots_Lab6/`.
-- Đã loại trừ `LAB6\**` khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="LAB6\**" />`) để không xung đột khi build/test project chính.
