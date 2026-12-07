@@ -1,0 +1,40 @@
+{
+  "ValidUser": {
+    "Username": "standard_user",
+    "Password": "secret_sauce"
+  },
+  "LockedUser": {
+    "Username": "locked_out_user",
+    "Password": "secret_sauce",
+    "ExpectedError": "Epic sadface: Sorry, this user has been locked out."
+  },
+  "InvalidLoginCases": [
+    {
+      "CaseName": "WrongPassword",
+      "Username": "standard_user",
+      "Password": "wrong_password",
+      "ExpectedError": "Epic sadface: Username and password do not match any user in this service"
+    },
+    {
+      "CaseName": "EmptyUsername",
+      "Username": "",
+      "Password": "secret_sauce",
+      "ExpectedError": "Epic sadface: Username is required"
+    },
+    {
+      "CaseName": "EmptyPassword",
+      "Username": "standard_user",
+      "Password": "",
+      "ExpectedError": "Epic sadface: Password is required"
+    }
+  ],
+  "Products": {
+    "DefaultProductName": "Sauce Labs Backpack",
+    "ExpectedInventoryTitle": "Products"
+  },
+  "CheckoutInfo": {
+    "FirstName": "Nguyen",
+    "LastName": "An",
+    "PostalCode": "700000"
+  }
+}

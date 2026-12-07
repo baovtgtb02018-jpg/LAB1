@@ -1,0 +1,261 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="36aac886-539a-43f8-80da-14a9c62a2be0" name="Gia Tue@GIATUE 2026-12-07 20:46:30" runUser="GIATUE\Gia Tue" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-12-07T20:46:30.5691508+07:00" queuing="2026-12-07T20:46:30.5691514+07:00" start="2026-12-07T20:46:25.7725071+07:00" finish="2026-12-07T20:47:21.8150269+07:00" />
+  <TestSettings name="default" id="c604b185-fc54-48c5-9ba0-24ddf62999cf">
+    <Deployment runDeploymentRoot="Gia_Tue_GIATUE_2026-12-07_20_46_30" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="089c2ed7-da45-4179-be5c-c8846d26cbbf" testId="94228387-9567-a7a8-2e2f-f6524c2ed296" testName="Cart_RemoveProduct_ShouldDecreaseBadge" computerName="GIATUE" duration="00:00:04.4461090" startTime="2026-12-07T20:46:38.8007105+07:00" endTime="2026-12-07T20:46:43.2468182+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="089c2ed7-da45-4179-be5c-c8846d26cbbf" />
+    <UnitTestResult executionId="6560eee5-4dd7-4629-a660-0d179492c824" testId="c9d2021e-e3e6-79a5-69cc-29a16356a792" testName="Login_Invalid_EmptyUsername" computerName="GIATUE" duration="00:00:05.5310700" startTime="2026-12-07T20:47:04.9391311+07:00" endTime="2026-12-07T20:47:10.4702009+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6560eee5-4dd7-4629-a660-0d179492c824" />
+    <UnitTestResult executionId="4c0da2f5-2871-4901-9413-9829868c918f" testId="5cdc7912-0710-905e-4413-1cffc2683e25" testName="Cart_AddOneProduct_ShouldShowBadgeOne" computerName="GIATUE" duration="00:00:06.0661230" startTime="2026-12-07T20:46:32.2269102+07:00" endTime="2026-12-07T20:46:38.2930324+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4c0da2f5-2871-4901-9413-9829868c918f" />
+    <UnitTestResult executionId="6ee8e23d-36c0-48e3-8116-74c74cf3a0da" testId="a0346af0-46b4-d63f-2c88-7f3efafc6c85" testName="Checkout_MissingFirstName_ShouldShowError" computerName="GIATUE" duration="00:00:10.2078510" startTime="2026-12-07T20:46:42.6070253+07:00" endTime="2026-12-07T20:46:52.8148765+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ee8e23d-36c0-48e3-8116-74c74cf3a0da" />
+    <UnitTestResult executionId="d58ba983-f836-4689-a43d-20c7a06b3135" testId="64d6c99c-996d-d954-3299-9b74da307a13" testName="Inventory_SortByNameAZ_ShouldOrderAlphabetically" computerName="GIATUE" duration="00:00:16.2363130" startTime="2026-12-07T20:46:26.3685991+07:00" endTime="2026-12-07T20:46:42.6049114+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d58ba983-f836-4689-a43d-20c7a06b3135" />
+    <UnitTestResult executionId="4fdc32c3-097e-4f6e-840f-bdb7eea78cb7" testId="d4518a60-c5fb-d9da-418a-13ab216f2b59" testName="Inventory_SortByPriceAscending_ShouldOrderLowToHigh" computerName="GIATUE" duration="00:00:04.1541080" startTime="2026-12-07T20:46:26.3686211+07:00" endTime="2026-12-07T20:46:30.5226965+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4fdc32c3-097e-4f6e-840f-bdb7eea78cb7" />
+    <UnitTestResult executionId="88b9046f-556e-493e-b7af-25640cd1585f" testId="5e523e76-b71e-ff62-143c-0f0d28044c68" testName="Cart_OpenCart_ShouldShowAddedItem" computerName="GIATUE" duration="00:00:06.3435110" startTime="2026-12-07T20:46:38.2930894+07:00" endTime="2026-12-07T20:46:44.6366681+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="88b9046f-556e-493e-b7af-25640cd1585f" />
+    <UnitTestResult executionId="7af888e9-d15f-40b8-83e0-b1d75eeaade7" testId="3e66f5d0-604c-917f-2d90-7e022a5a2d4e" testName="Login_WithValidCredentials_ShouldNavigateToInventory" computerName="GIATUE" duration="00:00:05.5047119" startTime="2026-12-07T20:47:10.5207825+07:00" endTime="2026-12-07T20:47:16.0254945+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7af888e9-d15f-40b8-83e0-b1d75eeaade7" />
+    <UnitTestResult executionId="a9394716-ad9a-46e5-b093-0f8088ddfdd8" testId="4e69a238-7593-3936-9e74-03fadbdf2ac4" testName="Checkout_ShouldShowTotalPrice" computerName="GIATUE" duration="00:00:10.8784710" startTime="2026-12-07T20:46:44.6368424+07:00" endTime="2026-12-07T20:46:55.5153106+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a9394716-ad9a-46e5-b093-0f8088ddfdd8" />
+    <UnitTestResult executionId="f05ef5ee-a8eb-48e2-bf50-ece5fc27baed" testId="d9ebbf7c-9ef7-7662-6f39-edc1fb658728" testName="Checkout_MissingPostalCode_ShouldShowError" computerName="GIATUE" duration="00:00:09.5862590" startTime="2026-12-07T20:46:43.2468612+07:00" endTime="2026-12-07T20:46:52.8331184+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f05ef5ee-a8eb-48e2-bf50-ece5fc27baed" />
+    <UnitTestResult executionId="a7c70602-9580-4cf9-a296-188c6c6ee312" testId="99290b48-2dca-da1d-881e-02a8b80cb346" testName="Logout_FromInventory_ShouldReturnToLogin" computerName="GIATUE" duration="00:00:12.0751610" startTime="2026-12-07T20:46:52.8339200+07:00" endTime="2026-12-07T20:47:04.9090803+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a7c70602-9580-4cf9-a296-188c6c6ee312" />
+    <UnitTestResult executionId="6ceffac7-b5b7-4976-8f1c-ac52899d5cfe" testId="c20d185b-e110-8de5-c2db-42d089bbceaf" testName="Checkout_WithValidInfo_ShouldComplete" computerName="GIATUE" duration="00:00:12.1238270" startTime="2026-12-07T20:46:52.8150583+07:00" endTime="2026-12-07T20:47:04.9388842+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="6ceffac7-b5b7-4976-8f1c-ac52899d5cfe" />
+    <UnitTestResult executionId="1fa02282-af86-4e5f-9203-7acc57857413" testId="7a69ed4b-c889-a7bf-54b9-7c71374f29cc" testName="Inventory_SortByPriceDescending_ShouldOrderHighToLow" computerName="GIATUE" duration="00:00:04.3615660" startTime="2026-12-07T20:46:30.5236611+07:00" endTime="2026-12-07T20:46:34.8852263+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1fa02282-af86-4e5f-9203-7acc57857413" />
+    <UnitTestResult executionId="aa11351b-c1b4-48b6-9d88-46170a3bff38" testId="8fce05b5-1ef8-2a55-4ab9-8ad54daf2ca4" testName="Login_WithLockedOutUser_ShouldDisplayLockedError" computerName="GIATUE" duration="00:00:11.2517710" startTime="2026-12-07T20:47:10.4722384+07:00" endTime="2026-12-07T20:47:21.7240113+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="aa11351b-c1b4-48b6-9d88-46170a3bff38" />
+    <UnitTestResult executionId="f1973c0e-0dcd-41ef-8ae3-858da108cd53" testId="31c59600-9443-af98-fa00-77a7d6cfd969" testName="Logout_ThenAccessInventory_ShouldRedirectToLogin" computerName="GIATUE" duration="00:00:11.6461140" startTime="2026-12-07T20:46:55.5162075+07:00" endTime="2026-12-07T20:47:07.1623195+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f1973c0e-0dcd-41ef-8ae3-858da108cd53" />
+    <UnitTestResult executionId="a5ce2c38-f300-46a9-af21-58954c9a63e3" testId="c68cb6dc-1e3a-5deb-8425-5258d8c3788b" testName="Login_Invalid_WrongPassword" computerName="GIATUE" duration="00:00:05.6342489" startTime="2026-12-07T20:47:04.9091561+07:00" endTime="2026-12-07T20:47:10.5434044+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a5ce2c38-f300-46a9-af21-58954c9a63e3" />
+    <UnitTestResult executionId="a2241516-a33c-4b87-bb63-7e3022a7d792" testId="3a095810-95e8-dd14-e73d-065c7907a055" testName="Cart_AddTwoProducts_ShouldShowBadgeTwo" computerName="GIATUE" duration="00:00:03.9153950" startTime="2026-12-07T20:46:34.8852652+07:00" endTime="2026-12-07T20:46:38.8006587+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="a2241516-a33c-4b87-bb63-7e3022a7d792" />
+    <UnitTestResult executionId="561e6a62-d6e6-424d-890a-ea9520bb6844" testId="b5ff6b8a-75aa-6b87-773b-7d92c4f07e39" testName="Inventory_ShouldDisplaySixProducts" computerName="GIATUE" duration="00:00:05.8582460" startTime="2026-12-07T20:46:26.3685852+07:00" endTime="2026-12-07T20:46:32.2268312+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="561e6a62-d6e6-424d-890a-ea9520bb6844" />
+    <UnitTestResult executionId="3636d8bb-84fe-4bbe-aae4-5093a902ef55" testId="aa5ad6a8-2148-cbd6-02e7-6d2a978cf7fc" testName="Login_Invalid_EmptyPassword" computerName="GIATUE" duration="00:00:03.3561480" startTime="2026-12-07T20:47:07.1638712+07:00" endTime="2026-12-07T20:47:10.5200196+07:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="3636d8bb-84fe-4bbe-aae4-5093a902ef55" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Cart_AddOneProduct_ShouldShowBadgeOne" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="5cdc7912-0710-905e-4413-1cffc2683e25">
+      <Execution id="4c0da2f5-2871-4901-9413-9829868c918f" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.CartTests" name="Cart_AddOneProduct_ShouldShowBadgeOne" />
+    </UnitTest>
+    <UnitTest name="Checkout_MissingFirstName_ShouldShowError" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="a0346af0-46b4-d63f-2c88-7f3efafc6c85">
+      <Execution id="6ee8e23d-36c0-48e3-8116-74c74cf3a0da" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.CheckoutTests" name="Checkout_MissingFirstName_ShouldShowError" />
+    </UnitTest>
+    <UnitTest name="Inventory_SortByPriceDescending_ShouldOrderHighToLow" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="7a69ed4b-c889-a7bf-54b9-7c71374f29cc">
+      <Execution id="1fa02282-af86-4e5f-9203-7acc57857413" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.InventoryTests" name="Inventory_SortByPriceDescending_ShouldOrderHighToLow" />
+    </UnitTest>
+    <UnitTest name="Login_WithLockedOutUser_ShouldDisplayLockedError" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="8fce05b5-1ef8-2a55-4ab9-8ad54daf2ca4">
+      <Execution id="aa11351b-c1b4-48b6-9d88-46170a3bff38" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.LoginTests" name="Login_WithLockedOutUser_ShouldDisplayLockedError" />
+    </UnitTest>
+    <UnitTest name="Logout_ThenAccessInventory_ShouldRedirectToLogin" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="31c59600-9443-af98-fa00-77a7d6cfd969">
+      <Execution id="f1973c0e-0dcd-41ef-8ae3-858da108cd53" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.LogoutTests" name="Logout_ThenAccessInventory_ShouldRedirectToLogin" />
+    </UnitTest>
+    <UnitTest name="Inventory_ShouldDisplaySixProducts" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="b5ff6b8a-75aa-6b87-773b-7d92c4f07e39">
+      <Execution id="561e6a62-d6e6-424d-890a-ea9520bb6844" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.InventoryTests" name="Inventory_ShouldDisplaySixProducts" />
+    </UnitTest>
+    <UnitTest name="Login_Invalid_EmptyPassword" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="aa5ad6a8-2148-cbd6-02e7-6d2a978cf7fc">
+      <Execution id="3636d8bb-84fe-4bbe-aae4-5093a902ef55" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.LoginTests" name="Login_Invalid_EmptyPassword" />
+    </UnitTest>
+    <UnitTest name="Inventory_SortByPriceAscending_ShouldOrderLowToHigh" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="d4518a60-c5fb-d9da-418a-13ab216f2b59">
+      <Execution id="4fdc32c3-097e-4f6e-840f-bdb7eea78cb7" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.InventoryTests" name="Inventory_SortByPriceAscending_ShouldOrderLowToHigh" />
+    </UnitTest>
+    <UnitTest name="Inventory_SortByNameAZ_ShouldOrderAlphabetically" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="64d6c99c-996d-d954-3299-9b74da307a13">
+      <Execution id="d58ba983-f836-4689-a43d-20c7a06b3135" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.InventoryTests" name="Inventory_SortByNameAZ_ShouldOrderAlphabetically" />
+    </UnitTest>
+    <UnitTest name="Login_Invalid_EmptyUsername" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="c9d2021e-e3e6-79a5-69cc-29a16356a792">
+      <Execution id="6560eee5-4dd7-4629-a660-0d179492c824" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.LoginTests" name="Login_Invalid_EmptyUsername" />
+    </UnitTest>
+    <UnitTest name="Cart_AddTwoProducts_ShouldShowBadgeTwo" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="3a095810-95e8-dd14-e73d-065c7907a055">
+      <Execution id="a2241516-a33c-4b87-bb63-7e3022a7d792" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.CartTests" name="Cart_AddTwoProducts_ShouldShowBadgeTwo" />
+    </UnitTest>
+    <UnitTest name="Logout_FromInventory_ShouldReturnToLogin" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="99290b48-2dca-da1d-881e-02a8b80cb346">
+      <Execution id="a7c70602-9580-4cf9-a296-188c6c6ee312" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.LogoutTests" name="Logout_FromInventory_ShouldReturnToLogin" />
+    </UnitTest>
+    <UnitTest name="Cart_RemoveProduct_ShouldDecreaseBadge" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="94228387-9567-a7a8-2e2f-f6524c2ed296">
+      <Execution id="089c2ed7-da45-4179-be5c-c8846d26cbbf" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.CartTests" name="Cart_RemoveProduct_ShouldDecreaseBadge" />
+    </UnitTest>
+    <UnitTest name="Checkout_ShouldShowTotalPrice" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="4e69a238-7593-3936-9e74-03fadbdf2ac4">
+      <Execution id="a9394716-ad9a-46e5-b093-0f8088ddfdd8" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.CheckoutTests" name="Checkout_ShouldShowTotalPrice" />
+    </UnitTest>
+    <UnitTest name="Login_WithValidCredentials_ShouldNavigateToInventory" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="3e66f5d0-604c-917f-2d90-7e022a5a2d4e">
+      <Execution id="7af888e9-d15f-40b8-83e0-b1d75eeaade7" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.LoginTests" name="Login_WithValidCredentials_ShouldNavigateToInventory" />
+    </UnitTest>
+    <UnitTest name="Checkout_MissingPostalCode_ShouldShowError" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="d9ebbf7c-9ef7-7662-6f39-edc1fb658728">
+      <Execution id="f05ef5ee-a8eb-48e2-bf50-ece5fc27baed" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.CheckoutTests" name="Checkout_MissingPostalCode_ShouldShowError" />
+    </UnitTest>
+    <UnitTest name="Cart_OpenCart_ShouldShowAddedItem" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="5e523e76-b71e-ff62-143c-0f0d28044c68">
+      <Execution id="88b9046f-556e-493e-b7af-25640cd1585f" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.CartTests" name="Cart_OpenCart_ShouldShowAddedItem" />
+    </UnitTest>
+    <UnitTest name="Login_Invalid_WrongPassword" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="c68cb6dc-1e3a-5deb-8425-5258d8c3788b">
+      <Execution id="a5ce2c38-f300-46a9-af21-58954c9a63e3" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.LoginTests" name="Login_Invalid_WrongPassword" />
+    </UnitTest>
+    <UnitTest name="Checkout_WithValidInfo_ShouldComplete" storage="c:\users\gia tue\downloads\lab8_phana_framework\lab8_phana_framework\bin\debug\net8.0\lab8capstone.dll" id="c20d185b-e110-8de5-c2db-42d089bbceaf">
+      <Execution id="6ceffac7-b5b7-4976-8f1c-ac52899d5cfe" />
+      <TestMethod codeBase="C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll" adapterTypeName="executor://nunit3testexecutor/" className="Lab8Capstone.Tests.CheckoutTests" name="Checkout_WithValidInfo_ShouldComplete" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="94228387-9567-a7a8-2e2f-f6524c2ed296" executionId="089c2ed7-da45-4179-be5c-c8846d26cbbf" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c9d2021e-e3e6-79a5-69cc-29a16356a792" executionId="6560eee5-4dd7-4629-a660-0d179492c824" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5cdc7912-0710-905e-4413-1cffc2683e25" executionId="4c0da2f5-2871-4901-9413-9829868c918f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="a0346af0-46b4-d63f-2c88-7f3efafc6c85" executionId="6ee8e23d-36c0-48e3-8116-74c74cf3a0da" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="64d6c99c-996d-d954-3299-9b74da307a13" executionId="d58ba983-f836-4689-a43d-20c7a06b3135" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d4518a60-c5fb-d9da-418a-13ab216f2b59" executionId="4fdc32c3-097e-4f6e-840f-bdb7eea78cb7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="5e523e76-b71e-ff62-143c-0f0d28044c68" executionId="88b9046f-556e-493e-b7af-25640cd1585f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3e66f5d0-604c-917f-2d90-7e022a5a2d4e" executionId="7af888e9-d15f-40b8-83e0-b1d75eeaade7" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="4e69a238-7593-3936-9e74-03fadbdf2ac4" executionId="a9394716-ad9a-46e5-b093-0f8088ddfdd8" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="d9ebbf7c-9ef7-7662-6f39-edc1fb658728" executionId="f05ef5ee-a8eb-48e2-bf50-ece5fc27baed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="99290b48-2dca-da1d-881e-02a8b80cb346" executionId="a7c70602-9580-4cf9-a296-188c6c6ee312" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c20d185b-e110-8de5-c2db-42d089bbceaf" executionId="6ceffac7-b5b7-4976-8f1c-ac52899d5cfe" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="7a69ed4b-c889-a7bf-54b9-7c71374f29cc" executionId="1fa02282-af86-4e5f-9203-7acc57857413" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="8fce05b5-1ef8-2a55-4ab9-8ad54daf2ca4" executionId="aa11351b-c1b4-48b6-9d88-46170a3bff38" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="31c59600-9443-af98-fa00-77a7d6cfd969" executionId="f1973c0e-0dcd-41ef-8ae3-858da108cd53" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="c68cb6dc-1e3a-5deb-8425-5258d8c3788b" executionId="a5ce2c38-f300-46a9-af21-58954c9a63e3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="3a095810-95e8-dd14-e73d-065c7907a055" executionId="a2241516-a33c-4b87-bb63-7e3022a7d792" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b5ff6b8a-75aa-6b87-773b-7d92c4f07e39" executionId="561e6a62-d6e6-424d-890a-ea9520bb6844" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="aa5ad6a8-2148-cbd6-02e7-6d2a978cf7fc" executionId="3636d8bb-84fe-4bbe-aae4-5093a902ef55" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Results Not in a List" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="All Loaded Results" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="19" executed="19" passed="19" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>NUnit Adapter 4.6.0.0: Test execution started&#xD;
+Running all tests in C:\Users\Gia Tue\Downloads\Lab8_PhanA_Framework\Lab8_PhanA_Framework\bin\Debug\net8.0\Lab8Capstone.dll&#xD;
+   NUnit3TestExecutor discovered 19 of 19 NUnit test cases using Current Discovery mode, Non-Explicit run&#xD;
+[20:46:26.387] [INFO] [T16] [Inventory_SortByPriceAscending_ShouldOrderLowToHigh] Starting test with browser=Chrome, headless=True&#xD;
+[20:46:26.387] [INFO] [T15] [Inventory_SortByNameAZ_ShouldOrderAlphabetically] Starting test with browser=Chrome, headless=True&#xD;
+[20:46:26.387] [INFO] [T14] [Inventory_ShouldDisplaySixProducts] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 58392&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 58392.&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 58391&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 58391.&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 58390&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 58390.&#xD;
+[20:46:29.975] [INFO] [T16] [Inventory_SortByPriceAscending_ShouldOrderLowToHigh] Test finished with status: Passed&#xD;
+[20:46:30.523] [INFO] [T16] [Inventory_SortByPriceDescending_ShouldOrderHighToLow] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 59419&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 59419.&#xD;
+[20:46:31.288] [INFO] [T14] [Inventory_ShouldDisplaySixProducts] Checking product count&#xD;
+[20:46:31.343] [INFO] [T14] [Inventory_ShouldDisplaySixProducts] Test finished with status: Passed&#xD;
+[20:46:32.226] [INFO] [T14] [Cart_AddOneProduct_ShouldShowBadgeOne] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 53443&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 53443.&#xD;
+[20:46:34.742] [INFO] [T16] [Inventory_SortByPriceDescending_ShouldOrderHighToLow] Test finished with status: Passed&#xD;
+[20:46:34.885] [INFO] [T16] [Cart_AddTwoProducts_ShouldShowBadgeTwo] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 62614&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 62614.&#xD;
+[20:46:38.098] [INFO] [T14] [Cart_AddOneProduct_ShouldShowBadgeOne] Test finished with status: Passed&#xD;
+[20:46:38.293] [INFO] [T14] [Cart_OpenCart_ShouldShowAddedItem] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 62720&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 62720.&#xD;
+[20:46:38.564] [INFO] [T16] [Cart_AddTwoProducts_ShouldShowBadgeTwo] Test finished with status: Passed&#xD;
+[20:46:38.800] [INFO] [T16] [Cart_RemoveProduct_ShouldDecreaseBadge] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 63322&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 63322.&#xD;
+[20:46:40.759] [INFO] [T15] [Inventory_SortByNameAZ_ShouldOrderAlphabetically] Test finished with status: Passed&#xD;
+[20:46:42.607] [INFO] [T15] [Checkout_MissingFirstName_ShouldShowError] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 63030&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 63030.&#xD;
+[20:46:43.149] [INFO] [T16] [Cart_RemoveProduct_ShouldDecreaseBadge] Test finished with status: Passed&#xD;
+[20:46:43.247] [INFO] [T16] [Checkout_MissingPostalCode_ShouldShowError] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 58045&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 58045.&#xD;
+[20:46:44.335] [INFO] [T14] [Cart_OpenCart_ShouldShowAddedItem] Test finished with status: Passed&#xD;
+[20:46:44.636] [INFO] [T14] [Checkout_ShouldShowTotalPrice] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 58497&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 58497.&#xD;
+[20:46:51.809] [INFO] [T15] [Checkout_MissingFirstName_ShouldShowError] Test finished with status: Passed&#xD;
+[20:46:52.143] [INFO] [T16] [Checkout_MissingPostalCode_ShouldShowError] Test finished with status: Passed&#xD;
+[20:46:52.815] [INFO] [T15] [Checkout_WithValidInfo_ShouldComplete] Starting test with browser=Chrome, headless=True&#xD;
+[20:46:52.834] [INFO] [T16] [Logout_FromInventory_ShouldReturnToLogin] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 55305&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 55305.&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 55306&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 55306.&#xD;
+[20:46:54.700] [INFO] [T14] [Checkout_ShouldShowTotalPrice] Test finished with status: Passed&#xD;
+[20:46:55.516] [INFO] [T14] [Logout_ThenAccessInventory_ShouldRedirectToLogin] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 62742&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 62742.&#xD;
+[20:47:01.459] [INFO] [T16] [Logout_FromInventory_ShouldReturnToLogin] Test finished with status: Passed&#xD;
+[20:47:04.606] [INFO] [T15] [Checkout_WithValidInfo_ShouldComplete] Test finished with status: Passed&#xD;
+[20:47:04.909] [INFO] [T16] [Login_Invalid_WrongPassword] Starting test with browser=Chrome, headless=True&#xD;
+[20:47:04.939] [INFO] [T15] [Login_Invalid_EmptyUsername] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 53846&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 53846.&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 53847&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 53847.&#xD;
+[20:47:05.701] [INFO] [T14] [Logout_ThenAccessInventory_ShouldRedirectToLogin] Test finished with status: Passed&#xD;
+[20:47:07.163] [INFO] [T14] [Login_Invalid_EmptyPassword] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 59365&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 59365.&#xD;
+[20:47:09.333] [INFO] [T15] [Login_Invalid_EmptyUsername] Running invalid login case: EmptyUsername&#xD;
+[20:47:09.427] [INFO] [T16] [Login_Invalid_WrongPassword] Running invalid login case: WrongPassword&#xD;
+[20:47:09.772] [INFO] [T14] [Login_Invalid_EmptyPassword] Running invalid login case: EmptyPassword&#xD;
+[20:47:10.121] [INFO] [T14] [Login_Invalid_EmptyPassword] Test finished with status: Passed&#xD;
+[20:47:10.125] [INFO] [T15] [Login_Invalid_EmptyUsername] Test finished with status: Passed&#xD;
+[20:47:10.156] [INFO] [T16] [Login_Invalid_WrongPassword] Test finished with status: Passed&#xD;
+[20:47:10.472] [INFO] [T15] [Login_WithLockedOutUser_ShouldDisplayLockedError] Starting test with browser=Chrome, headless=True&#xD;
+[20:47:10.520] [INFO] [T14] [Login_WithValidCredentials_ShouldNavigateToInventory] Starting test with browser=Chrome, headless=True&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 55731&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 55731.&#xD;
+Starting ChromeDriver 158.0.8127.107 (03768130ff041b65ae5b9ec12e4f1902756ffb44-refs/branch-heads/8127@{#2963}) on port 55732&#xD;
+Only local connections are allowed.&#xD;
+Please see https://chromedriver.chromium.org/security-considerations for suggestions on keeping ChromeDriver safe.&#xD;
+ChromeDriver was started successfully on port 55732.&#xD;
+[20:47:15.069] [INFO] [T14] [Login_WithValidCredentials_ShouldNavigateToInventory] Logging in with valid user 'standard_user'&#xD;
+[20:47:15.823] [INFO] [T14] [Login_WithValidCredentials_ShouldNavigateToInventory] Test finished with status: Passed&#xD;
+[20:47:20.857] [INFO] [T15] [Login_WithLockedOutUser_ShouldDisplayLockedError] Attempting login with locked user 'locked_out_user'&#xD;
+[20:47:21.473] [INFO] [T15] [Login_WithLockedOutUser_ShouldDisplayLockedError] Test finished with status: Passed&#xD;
+NUnit Adapter 4.6.0.0: Test execution complete&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>

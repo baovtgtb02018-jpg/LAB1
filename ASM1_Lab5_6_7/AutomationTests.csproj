@@ -65,6 +65,12 @@
     <Compile Remove="lab7_phần D\**" />
     <EmbeddedResource Remove="lab7_phần D\**" />
     <None Remove="lab7_phần D\**" />
+    <Compile Remove="lab8_phần A\**" />
+    <EmbeddedResource Remove="lab8_phần A\**" />
+    <None Remove="lab8_phần A\**" />
+    <Compile Remove="lab8_phần B\**" />
+    <EmbeddedResource Remove="lab8_phần B\**" />
+    <None Remove="lab8_phần B\**" />
     <Compile Remove="lab8_phần C\**" />
     <EmbeddedResource Remove="lab8_phần C\**" />
     <None Remove="lab8_phần C\**" />

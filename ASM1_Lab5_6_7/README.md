@@ -75,7 +75,7 @@ dotnet test -l "console;verbosity=detailed" --logger "trx;LogFileName=TestResult
 
 ---
 
-## 📦 Thư mục từng phần theo chuẩn `lab X_phần X` (`lab5_phần A`..`D`, `lab6_phần A`/`B`/`E`, `lab7_phần B`/`C`/`D`, `lab8_phần C`)
+## 📦 Thư mục từng phần theo chuẩn `lab X_phần X` (`lab5_phần A`..`D`, `lab6_phần A`/`B`/`E`, `lab7_phần B`/`C`/`D`, `lab8_phần A`..`C`)
 
 ### Lab 5 — Phần A: `lab5_phần A/` (`Lab5.csproj`, `Config/`)
 - Lưu trữ nguyên vẹn phần cấu hình Lab 5 Phần A (`TestConfig.cs`, `ConfigReader.cs`, `appsettings.json`, `README_PHAN_A.md`), được loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab5_phần A\**" />`).
@@ -108,6 +108,12 @@ dotnet test -l "console;verbosity=detailed" --logger "trx;LogFileName=TestResult
 
 ### Lab 7 — Phần D (kèm Phần E): `lab7_phần D/` (`Lab7.csproj`, `BaseTest.cs`, `DebugLab7Tests.cs`, `README.md`)
 - Lưu trữ nguyên vẹn project Lab 7 Phần D (`Debug_PhanD_AssertSaiSoLuongGioHang` trong `DebugLab7Tests.cs`) và tài liệu `README.md` (gồm cả mục **Phần E — Thẩm định & bắt AI trả lời sai** và **Phần D — Debug có AI**). Đã loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab7_phần D\**" />`).
+
+### Lab 8 — Phần A: `lab8_phần A/` (`Lab8Capstone.csproj`, khung POM & Báo cáo Y7 AI)
+- Lưu trữ nguyên vẹn bài Lab 8 Phần A (`Config_lab8_phanA/`, `Core_lab8_phanA/`, `Data_lab8_phanA/`, `Pages_lab8_phanA/`, `Tests_lab8_phanA/`, `Utilities_lab8_phanA/`, `AssemblyInfo.cs`, `Lab8Capstone.csproj` và báo cáo thẩm định AI `readme.md`). Đã loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab8_phần A\**" />`).
+
+### Lab 8 — Phần B: `lab8_phần B/` (`Lab8Capstone.csproj`, bộ test mở rộng & `TestResults/report.html`)
+- Lưu trữ nguyên vẹn bài Lab 8 Phần B của thành viên gồm 5 nhóm test (`LoginTests.cs`, `InventoryTests.cs`, `CartTests.cs`, `CheckoutTests.cs`, `LogoutTests.cs`), đầy đủ Page Objects (`CartPage`, `CheckoutPage`, `InventoryPage`, `LoginPage`, `MenuComponent`) và kết quả `.trx` / `TestResults/report.html`. Đã loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab8_phần B\**" />`).
 
 ### Lab 8 — Phần C: `lab8_phần C/README.md` (Quy trình Git, Nhánh, Conventional Commits & Pull Request)
 - Lưu tài liệu hướng dẫn quy trình Git thực chiến (tách nhánh `feature/lab8-phan-c` từ `main`, commit theo Conventional Commits, tạo Pull Request & xử lý conflict) và bảng lịch sử PR của repo (`#5` `feature/assignment`, `feature/lab8-phan-c` → `main`). Đã loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab8_phần C\**" />`).
