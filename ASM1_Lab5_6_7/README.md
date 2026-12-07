@@ -75,7 +75,7 @@ dotnet test -l "console;verbosity=detailed" --logger "trx;LogFileName=TestResult
 
 ---
 
-## 📦 Thư mục từng phần theo chuẩn `lab X_phần X` (`lab5_phần A`..`D`, `lab6_phần A`/`B`/`E`, `lab7_phần B`/`C`/`D`)
+## 📦 Thư mục từng phần theo chuẩn `lab X_phần X` (`lab5_phần A`..`D`, `lab6_phần A`/`B`/`E`, `lab7_phần B`/`C`/`D`, `lab8_phần C`)
 
 ### Lab 5 — Phần A: `lab5_phần A/` (`Lab5.csproj`, `Config/`)
 - Lưu trữ nguyên vẹn phần cấu hình Lab 5 Phần A (`TestConfig.cs`, `ConfigReader.cs`, `appsettings.json`, `README_PHAN_A.md`), được loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab5_phần A\**" />`).
@@ -108,3 +108,6 @@ dotnet test -l "console;verbosity=detailed" --logger "trx;LogFileName=TestResult
 
 ### Lab 7 — Phần D (kèm Phần E): `lab7_phần D/` (`Lab7.csproj`, `BaseTest.cs`, `DebugLab7Tests.cs`, `README.md`)
 - Lưu trữ nguyên vẹn project Lab 7 Phần D (`Debug_PhanD_AssertSaiSoLuongGioHang` trong `DebugLab7Tests.cs`) và tài liệu `README.md` (gồm cả mục **Phần E — Thẩm định & bắt AI trả lời sai** và **Phần D — Debug có AI**). Đã loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab7_phần D\**" />`).
+
+### Lab 8 — Phần C: `lab8_phần C/README.md` (Quy trình Git, Nhánh, Conventional Commits & Pull Request)
+- Lưu tài liệu hướng dẫn quy trình Git thực chiến (tách nhánh `feature/lab8-phan-c` từ `main`, commit theo Conventional Commits, tạo Pull Request & xử lý conflict) và bảng lịch sử PR của repo (`#5` `feature/assignment`, `feature/lab8-phan-c` → `main`). Đã loại trừ khỏi compile glob của `AutomationTests.csproj` (`<Compile Remove="lab8_phần C\**" />`).
