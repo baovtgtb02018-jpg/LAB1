@@ -1,3 +1,4 @@
+![Selenium .NET CI](https://github.com/baovtgtb02018-jpg/LAB1/actions/workflows/tests.yml/badge.svg)
 # Hướng dẫn chạy Project
 
 Dưới đây là các lệnh cần thiết để thiết lập và kiểm thử dự án:
