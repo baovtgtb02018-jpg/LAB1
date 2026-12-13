@@ -26,6 +26,12 @@
     <Compile Remove="ASM1_Lab5_6_7\**" />
     <EmbeddedResource Remove="ASM1_Lab5_6_7\**" />
     <None Remove="ASM1_Lab5_6_7\**" />
+    <Compile Remove="CafePolyAutomationTest\**" />
+    <EmbeddedResource Remove="CafePolyAutomationTest\**" />
+    <None Remove="CafePolyAutomationTest\**" />
+    <Compile Remove="ReportGenerator\**" />
+    <EmbeddedResource Remove="ReportGenerator\**" />
+    <None Remove="ReportGenerator\**" />
   </ItemGroup>
 
 </Project>
