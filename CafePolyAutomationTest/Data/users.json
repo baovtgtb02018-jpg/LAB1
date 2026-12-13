@@ -1,0 +1,14 @@
+{
+  "Customer": {
+    "Email": "ngadt@gmail.com",
+    "Password": "123456"
+  },
+  "Manager": {
+    "Email": "baovtg@fpt.edu.vn",
+    "Password": "123456"
+  },
+  "InvalidLogin": {
+    "Email": "ngadt@gmail.com",
+    "Password": "sai_mat_khau_999"
+  }
+}

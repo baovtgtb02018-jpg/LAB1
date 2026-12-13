@@ -1,0 +1,71 @@
+using CafePolyAutomationTest.Core;
+using CafePolyAutomationTest.Pages;
+using NUnit.Framework;
+
+namespace CafePolyAutomationTest.Tests
+{
+    [TestFixture]
+    public class DangNhapTests : BaseTest
+    {
+        [Test]
+        [Property("UseCase", "UC03 - Đăng nhập hệ thống")]
+        [Property("TestType", "Negative")]
+        [Description("Đăng nhập thất bại và hiển thị thông báo lỗi trên trang đăng nhập.")]
+        public void TC05_DangNhap_SaiMatKhau_HienThiThongBaoLoi()
+        {
+            var loginPage = new LoginPage(Driver, Wait, Config.BaseUrl);
+            loginPage.Open();
+            loginPage.Login(Users.InvalidLogin.Email, Users.InvalidLogin.Password);
+
+            var errorDisplayed = loginPage.IsErrorMessageDisplayed();
+            var actual = errorDisplayed
+                ? "Đăng nhập thất bại và đã hiển thị thông báo lỗi trên trang đăng nhập."
+                : $"Không hiển thị thông báo lỗi trên trang đăng nhập (URL: '{loginPage.CurrentUrl}').";
+            TestContext.WriteLine($"ACTUAL: {actual}");
+
+            Assert.That(errorDisplayed, Is.True);
+        }
+
+        [Test]
+        [Property("UseCase", "UC03 - Đăng nhập hệ thống")]
+        [Property("TestType", "Positive")]
+        [Description("Đăng nhập thành công với tài khoản khách hàng và hiển thị menu tài khoản khách hàng.")]
+        public void TC06_DangNhap_ThanhCong_TaiKhoanKhachHang()
+        {
+            var loginPage = new LoginPage(Driver, Wait, Config.BaseUrl);
+            loginPage.Open();
+            loginPage.Login(Users.Customer.Email, Users.Customer.Password);
+
+            var customerMenuVisible = loginPage.IsCustomerMenuDisplayed();
+            var existsInDb = DatabaseHelper.UserExistsByEmail(Config, Users.Customer.Email);
+            var actual = (customerMenuVisible && existsInDb)
+                ? "Đăng nhập thành công với tài khoản khách hàng và hiển thị menu tài khoản khách hàng."
+                : $"Không hiển thị menu tài khoản khách hàng (Hiển thị={customerMenuVisible}, Tồn tại DB={existsInDb}).";
+            TestContext.WriteLine($"ACTUAL: {actual}");
+
+            Assert.That(customerMenuVisible, Is.True);
+            Assert.That(existsInDb, Is.True);
+        }
+
+        [Test]
+        [Property("UseCase", "UC03 - Đăng nhập hệ thống")]
+        [Property("TestType", "Positive")]
+        [Description("Đăng nhập thành công với tài khoản quản lý và hiển thị menu quản lý.")]
+        public void TC07_DangNhap_ThanhCong_TaiKhoanQuanLy()
+        {
+            var loginPage = new LoginPage(Driver, Wait, Config.BaseUrl);
+            loginPage.Open();
+            loginPage.Login(Users.Manager.Email, Users.Manager.Password);
+
+            var adminMenuVisible = loginPage.IsAdminMenuDisplayed();
+            var existsInDb = DatabaseHelper.UserExistsByEmail(Config, Users.Manager.Email);
+            var actual = (adminMenuVisible && existsInDb)
+                ? "Đăng nhập thành công với tài khoản quản lý và hiển thị menu quản lý."
+                : $"Không hiển thị menu quản lý (Hiển thị={adminMenuVisible}, Tồn tại DB={existsInDb}).";
+            TestContext.WriteLine($"ACTUAL: {actual}");
+
+            Assert.That(adminMenuVisible, Is.True);
+            Assert.That(existsInDb, Is.True);
+        }
+    }
+}

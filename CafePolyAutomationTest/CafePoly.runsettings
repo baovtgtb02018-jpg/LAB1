@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <RunConfiguration>
+    <MaxCpuCount>1</MaxCpuCount>
+    <ResultsDirectory>./TestResults</ResultsDirectory>
+    <TargetFrameworkVersion>net10.0</TargetFrameworkVersion>
+  </RunConfiguration>
+  <NUnit>
+    <NumberOfTestWorkers>1</NumberOfTestWorkers>
+    <DefaultTimeout>120000</DefaultTimeout>
+  </NUnit>
+  <TestRunParameters>
+    <Parameter name="BaseUrl" value="http://cafepoly.runasp.net" />
+    <Parameter name="Browser" value="chrome" />
+    <!-- Máy cá nhân: false. Trên CI truyền tham số TestRunParameters.Parameter(name="Headless", value="true") sau dấu tách của dotnet test -->
+    <Parameter name="Headless" value="false" />
+    <Parameter name="Environment" value="cafepoly.runasp.net" />
+    <Parameter name="PageLoadTimeoutSeconds" value="90" />
+    <Parameter name="ImplicitWaitSeconds" value="5" />
+    <Parameter name="ExplicitWaitSeconds" value="15" />
+    <!-- ConnectionString: thay các giá trị YOUR_* bằng chuỗi kết nối SQL Server thật của nhóm,
+         hoặc đặt biến môi trường CAFE_CONNECTION_STRING (ưu tiên cao hơn, dùng cho GitHub Secrets).
+         Nếu còn placeholder YOUR_*, kiểm tra DB sẽ được bỏ qua kèm cảnh báo, UI test vẫn chạy bình thường. -->
+    <Parameter name="ConnectionString" value="Server=YOUR_SERVER; Database=YOUR_DATABASE; User Id=YOUR_USER; Password=YOUR_PASSWORD; Encrypt=True; TrustServerCertificate=True; MultipleActiveResultSets=True;" />
+    <Parameter name="UsersDataPath" value="Data/users.json" />
+    <Parameter name="CustomerEmail" value="" />
+    <Parameter name="CustomerPassword" value="" />
+    <Parameter name="ManagerEmail" value="" />
+    <Parameter name="ManagerPassword" value="" />
+  </TestRunParameters>
+</RunSettings>

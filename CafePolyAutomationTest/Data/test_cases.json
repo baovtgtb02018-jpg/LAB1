@@ -1,0 +1,123 @@
+[
+  {
+    "Id": "TC01",
+    "MethodName": "TC01_MoTrangChu_ThanhCong",
+    "UseCase": "UC01 - Xem Trang chủ",
+    "TestType": "Positive",
+    "Section": "Trang chủ & Điều hướng",
+    "TestName": "TC01_MoTrangChu_ThanhCong",
+    "Precondition": "Web CafePoly đang hoạt động tại http://cafepoly.runasp.net.",
+    "Steps": "1. Mở trình duyệt và truy cập URL trang chủ.\n2. Kiểm tra URL hiện tại và tiêu đề tab trình duyệt.",
+    "ExpectedResult": "Mở trang chủ thành công, URL chứa 'cafepoly.runasp.net' và tiêu đề trang chứa 'CafePoly - Trang chủ'."
+  },
+  {
+    "Id": "TC02",
+    "MethodName": "TC02_TrangChu_HienThiNutKhamPhaThucDonVaDatBan",
+    "UseCase": "UC01 - Xem Trang chủ",
+    "TestType": "Positive",
+    "Section": "Trang chủ & Điều hướng",
+    "TestName": "TC02_TrangChu_HienThiNutKhamPhaThucDonVaDatBan",
+    "Precondition": "Đang ở trang chủ CafePoly.",
+    "Steps": "1. Tìm nút 'Khám Phá Thực Đơn'.\n2. Tìm nút 'Đặt Bàn Giữ Chỗ'.\n3. Kiểm tra trạng thái hiển thị của cả hai nút.",
+    "ExpectedResult": "Hiển thị cả hai nút 'Khám Phá Thực Đơn' và 'Đặt Bàn Giữ Chỗ'."
+  },
+  {
+    "Id": "TC03",
+    "MethodName": "TC03_DieuHuong_ChuyenSangTrangThucDon",
+    "UseCase": "UC02 - Điều hướng Website",
+    "TestType": "Positive",
+    "Section": "Trang chủ & Điều hướng",
+    "TestName": "TC03_DieuHuong_ChuyenSangTrangThucDon",
+    "Precondition": "Đang ở trang chủ CafePoly.",
+    "Steps": "1. Nhấn liên kết 'Thực đơn' trên thanh điều hướng.\n2. Kiểm tra URL và tiêu đề trang mới.",
+    "ExpectedResult": "Chuyển sang trang Thực đơn (URL chứa '/CustomerOrder/Menu' và tiêu đề chứa 'Thực Đơn')."
+  },
+  {
+    "Id": "TC04",
+    "MethodName": "TC04_DieuHuong_ChuyenSangTrangDatBan",
+    "UseCase": "UC02 - Điều hướng Website",
+    "TestType": "Positive",
+    "Section": "Trang chủ & Điều hướng",
+    "TestName": "TC04_DieuHuong_ChuyenSangTrangDatBan",
+    "Precondition": "Đang ở trang chủ CafePoly.",
+    "Steps": "1. Nhấn liên kết 'Đặt bàn' trên thanh điều hướng.\n2. Kiểm tra URL và tiêu đề trang mới.",
+    "ExpectedResult": "Chuyển sang trang Đặt bàn (URL chứa '/Reservation/Book' và tiêu đề chứa 'Đặt bàn trước')."
+  },
+  {
+    "Id": "TC05",
+    "MethodName": "TC05_DangNhap_SaiMatKhau_HienThiThongBaoLoi",
+    "UseCase": "UC03 - Đăng nhập hệ thống",
+    "TestType": "Negative",
+    "Section": "Đăng nhập hệ thống",
+    "TestName": "TC05_DangNhap_SaiMatKhau_HienThiThongBaoLoi",
+    "Precondition": "Mở trang /Account/Login; dữ liệu tài khoản sai mật khẩu lấy từ Data/users.json.",
+    "Steps": "1. Nhập Email khách hàng và mật khẩu sai.\n2. Nhấn nút đăng nhập.\n3. Chờ thông báo lỗi hiển thị.",
+    "ExpectedResult": "Đăng nhập thất bại và hiển thị thông báo lỗi trên trang đăng nhập."
+  },
+  {
+    "Id": "TC06",
+    "MethodName": "TC06_DangNhap_ThanhCong_TaiKhoanKhachHang",
+    "UseCase": "UC03 - Đăng nhập hệ thống",
+    "TestType": "Positive",
+    "Section": "Đăng nhập hệ thống",
+    "TestName": "TC06_DangNhap_ThanhCong_TaiKhoanKhachHang",
+    "Precondition": "Mở trang /Account/Login; tài khoản khách hàng hợp lệ lấy từ Data/users.json.",
+    "Steps": "1. Nhập Email và mật khẩu tài khoản khách hàng.\n2. Nhấn nút đăng nhập.\n3. Chờ dropdown người dùng (#userMenuDropdown) xuất hiện.",
+    "ExpectedResult": "Đăng nhập thành công với tài khoản khách hàng và hiển thị menu tài khoản khách hàng."
+  },
+  {
+    "Id": "TC07",
+    "MethodName": "TC07_DangNhap_ThanhCong_TaiKhoanQuanLy",
+    "UseCase": "UC03 - Đăng nhập hệ thống",
+    "TestType": "Positive",
+    "Section": "Đăng nhập hệ thống",
+    "TestName": "TC07_DangNhap_ThanhCong_TaiKhoanQuanLy",
+    "Precondition": "Mở trang /Account/Login; tài khoản quản lý hợp lệ lấy từ Data/users.json.",
+    "Steps": "1. Nhập Email và mật khẩu tài khoản quản lý.\n2. Nhấn nút đăng nhập.\n3. Kiểm tra menu quản trị (#adminDropdown).",
+    "ExpectedResult": "Đăng nhập thành công với tài khoản quản lý và hiển thị menu quản lý."
+  },
+  {
+    "Id": "TC08",
+    "MethodName": "TC08_ThucDon_HienThiDanhSachMonVaBoLoc",
+    "UseCase": "UC04 - Xem Thực đơn & Tìm kiếm",
+    "TestType": "Positive",
+    "Section": "Thực đơn & Tìm kiếm",
+    "TestName": "TC08_ThucDon_HienThiDanhSachMonVaBoLoc",
+    "Precondition": "Mở trang /CustomerOrder/Menu.",
+    "Steps": "1. Kiểm tra bộ đếm số lượng món (.menu-count-chip).\n2. Kiểm tra ô tìm kiếm (name='keyword').",
+    "ExpectedResult": "Trang Thực đơn hiển thị dòng trạng thái 'Đang hiển thị ...' và ô tìm kiếm món."
+  },
+  {
+    "Id": "TC09",
+    "MethodName": "TC09_DieuHuong_XemDiaChiQuanVaBanDo",
+    "UseCase": "UC02 - Điều hướng Website",
+    "TestType": "Positive",
+    "Section": "Thực đơn & Tìm kiếm",
+    "TestName": "TC09_DieuHuong_XemDiaChiQuanVaBanDo",
+    "Precondition": "Đang ở trang chủ CafePoly.",
+    "Steps": "1. Nhấn liên kết 'Địa chỉ quán'.\n2. Kiểm tra URL và nội dung trang.",
+    "ExpectedResult": "Chuyển sang trang Địa chỉ quán (URL chứa '/Home/Location') và hiển thị địa chỉ '137 Nguyễn Thị Thập'."
+  },
+  {
+    "Id": "TC10",
+    "MethodName": "TC10_GioHang_ChuaDangNhap_ChuyenHuongVeTrangLogin",
+    "UseCase": "UC05 - Giỏ hàng & Kiểm soát truy cập",
+    "TestType": "Negative",
+    "Section": "Thực đơn & Tìm kiếm",
+    "TestName": "TC10_GioHang_ChuaDangNhap_ChuyenHuongVeTrangLogin",
+    "Precondition": "Chưa đăng nhập; mở trang /CustomerOrder/Menu.",
+    "Steps": "1. Nhấn nút giỏ hàng trên header (#headerCartBtn).\n2. Kiểm tra chuyển hướng hoặc modal đăng nhập.",
+    "ExpectedResult": "Khi chưa đăng nhập, nhấn giỏ hàng sẽ chuyển hướng về trang Đăng nhập hoặc hiển thị hộp thoại Đăng nhập."
+  },
+  {
+    "Id": "TC11",
+    "MethodName": "TC11_DatBan_SoKhachVuotSucChuaBan_HienCanhBao",
+    "UseCase": "UC06 - Đặt bàn trước",
+    "TestType": "Negative",
+    "Section": "Đặt bàn trước",
+    "TestName": "TC11_DatBan_SoKhachVuotSucChuaBan_HienCanhBao",
+    "Precondition": "Mở trang /Reservation/Book.",
+    "Steps": "1. Chọn bàn đầu tiên khả dụng trong #selectBookTable.\n2. Nhập số khách là 50 vào #inputGuests.\n3. Kiểm tra hộp cảnh báo #tableWarningSeats.",
+    "ExpectedResult": "Hiển thị cảnh báo chứa 'vượt quá sức chứa' khi nhập số khách vượt sức chứa bàn (hoặc Pass nếu không có bàn khả dụng)."
+  }
+]

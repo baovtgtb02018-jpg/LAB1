@@ -1,0 +1,52 @@
+name: CafePoly Automation Tests CI
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  selenium-tests:
+    runs-on: ubuntu-latest
+    env:
+      # Khai báo secret CAFE_CONNECTION_STRING trong Settings > Secrets (không dùng localhost trên CI)
+      CAFE_CONNECTION_STRING: ${{ secrets.CAFE_CONNECTION_STRING }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup .NET 10 SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Setup Google Chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Restore & Build
+        run: dotnet build CafePolyAutomationTest/CafePolyAutomationTest.csproj --configuration Release
+
+      - name: Run NUnit Selenium Tests (Headless)
+        run: |
+          dotnet test CafePolyAutomationTest/CafePolyAutomationTest.csproj \
+            --no-build \
+            --configuration Release \
+            --logger "trx;LogFileName=LatestTestReport.trx" \
+            --results-directory CafePolyAutomationTest/TestResults \
+            -- TestRunParameters.Parameter\(name=\"Headless\",value=\"true\"\)
+
+      - name: Generate Test Reports (HTML, PDF, Excel, Log)
+        if: always()
+        shell: pwsh
+        run: ./Export-TestReportExcel.ps1
+
+      - name: Upload TestResults & Screenshots Artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cafepoly-test-results
+          path: CafePolyAutomationTest/TestResults/
+          retention-days: 14
