@@ -119,5 +119,71 @@
     "Precondition": "Mở trang /Reservation/Book.",
     "Steps": "1. Chọn bàn đầu tiên khả dụng trong #selectBookTable.\n2. Nhập số khách là 50 vào #inputGuests.\n3. Kiểm tra hộp cảnh báo #tableWarningSeats.",
     "ExpectedResult": "Hiển thị cảnh báo chứa 'vượt quá sức chứa' khi nhập số khách vượt sức chứa bàn (hoặc Pass nếu không có bàn khả dụng)."
+  },
+  {
+    "Id": "TC12",
+    "MethodName": "TC12_TroLy_HienThiTieuDeVaBaLuaChonNhanh",
+    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "TestType": "Positive",
+    "Section": "Trợ lý gợi ý món",
+    "TestName": "TC12_TroLy_HienThiTieuDeVaBaLuaChonNhanh",
+    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
+    "Steps": "1. Mở trang /CustomerOrder/Menu.\n2. Kiểm tra tiêu đề 'Hôm nay bạn cần gì?'.\n3. Kiểm tra 3 lựa chọn nhanh.",
+    "ExpectedResult": "Hiển thị tiêu đề và đủ 3 lựa chọn: 'Cần tỉnh táo chạy deadline', 'Giải nhiệt thanh mát', 'Béo ngậy ít đắng'."
+  },
+  {
+    "Id": "TC13",
+    "MethodName": "TC13_TroLy_ChonTinhTaoChayDeadline_GoiY2Den3Mon",
+    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "TestType": "Positive",
+    "Section": "Trợ lý gợi ý món",
+    "TestName": "TC13_TroLy_ChonTinhTaoChayDeadline_GoiY2Den3Mon",
+    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
+    "Steps": "1. Bấm lựa chọn 'Cần tỉnh táo chạy deadline'.\n2. Chờ trợ lý trả kết quả.\n3. Đếm số món được gợi ý (.ai-suggest-item).",
+    "ExpectedResult": "Trợ lý gợi ý 2-3 món."
+  },
+  {
+    "Id": "TC14",
+    "MethodName": "TC14_TroLy_ChonGiaiNhiet_GoiY2Den3Mon",
+    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "TestType": "Positive",
+    "Section": "Trợ lý gợi ý món",
+    "TestName": "TC14_TroLy_ChonGiaiNhiet_GoiY2Den3Mon",
+    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
+    "Steps": "1. Bấm lựa chọn 'Giải nhiệt thanh mát'.\n2. Chờ trợ lý trả kết quả.\n3. Đếm số món được gợi ý (.ai-suggest-item).",
+    "ExpectedResult": "Trợ lý gợi ý 2-3 món."
+  },
+  {
+    "Id": "TC15",
+    "MethodName": "TC15_TroLy_ChonBeoNgayItDang_GoiY2Den3Mon",
+    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "TestType": "Positive",
+    "Section": "Trợ lý gợi ý món",
+    "TestName": "TC15_TroLy_ChonBeoNgayItDang_GoiY2Den3Mon",
+    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
+    "Steps": "1. Bấm lựa chọn 'Béo ngậy ít đắng'.\n2. Chờ trợ lý trả kết quả.\n3. Đếm số món được gợi ý (.ai-suggest-item).",
+    "ExpectedResult": "Trợ lý gợi ý 2-3 món."
+  },
+  {
+    "Id": "TC16",
+    "MethodName": "TC16_TroLy_DoiGu_DanhSachGoiYThayDoi",
+    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "TestType": "Positive",
+    "Section": "Trợ lý gợi ý món",
+    "TestName": "TC16_TroLy_DoiGu_DanhSachGoiYThayDoi",
+    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
+    "Steps": "1. Bấm 'Cần tỉnh táo chạy deadline' và ghi lại danh sách món.\n2. Bấm 'Giải nhiệt thanh mát'.\n3. So sánh danh sách mới với danh sách cũ.",
+    "ExpectedResult": "Danh sách món gợi ý thay đổi và vẫn có 2-3 món."
+  },
+  {
+    "Id": "TC17",
+    "MethodName": "TC17_TroLy_ChuaChonGu_KhongHienThiMonGoiY",
+    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "TestType": "Negative",
+    "Section": "Trợ lý gợi ý món",
+    "TestName": "TC17_TroLy_ChuaChonGu_KhongHienThiMonGoiY",
+    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
+    "Steps": "1. Mở trang /CustomerOrder/Menu, không bấm lựa chọn nào.\n2. Đếm số món gợi ý đang hiển thị (.ai-suggest-item).",
+    "ExpectedResult": "Không hiển thị món gợi ý nào."
   }
 ]
