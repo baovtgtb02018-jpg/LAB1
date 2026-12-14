@@ -10,7 +10,7 @@ namespace CafePolyAutomationTest.Tests
         [Test]
         [Property("UseCase", "UC04 - Xem Thực đơn & Tìm kiếm")]
         [Property("TestType", "Positive")]
-        [Description("Trang Thực đơn hiển thị dòng trạng thái 'Đang hiển thị ...' và ô tìm kiếm món.")]
+        [Description("Trang Thực đơn hiển thị dòng trạng thái 'Hiển thị ... món' và ô tìm kiếm món.")]
         public void TC08_ThucDon_HienThiDanhSachMonVaBoLoc()
         {
             var menuPage = new MenuPage(Driver, Wait, Config.BaseUrl);
@@ -20,12 +20,13 @@ namespace CafePolyAutomationTest.Tests
             var searchDisplayed = menuPage.IsSearchBoxDisplayed();
             var dbProductCount = DatabaseHelper.GetProductCount(Config);
 
-            var actual = (countText.Contains("Đang hiển thị") && searchDisplayed && dbProductCount > 0)
+            var actual = (countText.Contains("Hiển thị") && countText.Contains("món") && searchDisplayed && dbProductCount > 0)
                 ? $"Trang Thực đơn hiển thị '{countText}' và ô tìm kiếm món ({dbProductCount} món trong DB)."
                 : $"Trạng thái='{countText}', Ô tìm kiếm={(searchDisplayed ? "Hiển thị" : "Không hiển thị")}, DB={dbProductCount} món.";
             TestContext.WriteLine($"ACTUAL: {actual}");
 
-            Assert.That(countText, Does.Contain("Đang hiển thị"));
+            Assert.That(countText, Does.Contain("Hiển thị"));
+            Assert.That(countText, Does.Contain("món"));
             Assert.That(searchDisplayed, Is.True);
             Assert.That(dbProductCount, Is.GreaterThan(0));
         }

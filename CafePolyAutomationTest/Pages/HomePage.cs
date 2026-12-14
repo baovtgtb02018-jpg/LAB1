@@ -5,8 +5,8 @@ namespace CafePolyAutomationTest.Pages
 {
     public class HomePage : BasePage
     {
-        private static readonly By ExploreMenuBtnLocator = By.LinkText("Khám Phá Thực Đơn");
-        private static readonly By BookTableBtnLocator = By.LinkText("Đặt Bàn Giữ Chỗ");
+        private static readonly By ExploreMenuBtnLocator = By.LinkText("Xem thực đơn");
+        private static readonly By BookTableBtnLocator = By.LinkText("Đặt bàn trước");
         private static readonly By NavMenuLinkLocator = By.LinkText("Thực đơn");
         private static readonly By NavBookLinkLocator = By.LinkText("Đặt bàn");
         private static readonly By NavLocationLinkLocator = By.LinkText("Địa chỉ quán");

@@ -8,7 +8,7 @@
     "TestName": "TC01_MoTrangChu_ThanhCong",
     "Precondition": "Web CafePoly đang hoạt động tại http://cafepoly.runasp.net.",
     "Steps": "1. Mở trình duyệt và truy cập URL trang chủ.\n2. Kiểm tra URL hiện tại và tiêu đề tab trình duyệt.",
-    "ExpectedResult": "Mở trang chủ thành công, URL chứa 'cafepoly.runasp.net' và tiêu đề trang chứa 'CafePoly - Trang chủ'."
+    "ExpectedResult": "Mở trang chủ thành công, URL chứa 'cafepoly.runasp.net' và tiêu đề trang chứa 'Cafe Nhóm 6'."
   },
   {
     "Id": "TC02",
@@ -18,8 +18,8 @@
     "Section": "Trang chủ & Điều hướng",
     "TestName": "TC02_TrangChu_HienThiNutKhamPhaThucDonVaDatBan",
     "Precondition": "Đang ở trang chủ CafePoly.",
-    "Steps": "1. Tìm nút 'Khám Phá Thực Đơn'.\n2. Tìm nút 'Đặt Bàn Giữ Chỗ'.\n3. Kiểm tra trạng thái hiển thị của cả hai nút.",
-    "ExpectedResult": "Hiển thị cả hai nút 'Khám Phá Thực Đơn' và 'Đặt Bàn Giữ Chỗ'."
+    "Steps": "1. Tìm nút 'Xem thực đơn'.\n2. Tìm nút 'Đặt bàn trước'.\n3. Kiểm tra trạng thái hiển thị của cả hai nút.",
+    "ExpectedResult": "Hiển thị cả hai nút 'Xem thực đơn' và 'Đặt bàn trước'."
   },
   {
     "Id": "TC03",
@@ -85,7 +85,7 @@
     "TestName": "TC08_ThucDon_HienThiDanhSachMonVaBoLoc",
     "Precondition": "Mở trang /CustomerOrder/Menu.",
     "Steps": "1. Kiểm tra bộ đếm số lượng món (.menu-count-chip).\n2. Kiểm tra ô tìm kiếm (name='keyword').",
-    "ExpectedResult": "Trang Thực đơn hiển thị dòng trạng thái 'Đang hiển thị ...' và ô tìm kiếm món."
+    "ExpectedResult": "Trang Thực đơn hiển thị dòng trạng thái 'Hiển thị ... món' và ô tìm kiếm món."
   },
   {
     "Id": "TC09",

@@ -30,7 +30,6 @@ jobs:
         run: dotnet build CafePolyAutomationTest/CafePolyAutomationTest.csproj --configuration Release
 
       - name: Run NUnit Selenium Tests (Headless)
-        continue-on-error: true
         run: |
           dotnet test CafePolyAutomationTest/CafePolyAutomationTest.csproj \
             --no-build \

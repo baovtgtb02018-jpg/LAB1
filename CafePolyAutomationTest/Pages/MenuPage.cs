@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -16,7 +17,11 @@ namespace CafePolyAutomationTest.Pages
 
         public void Open() => GoToPath("/CustomerOrder/Menu");
 
-        public string GetMenuCountText() => Driver.FindElement(MenuCountChipLocator).Text;
+        public string GetMenuCountText()
+        {
+            var rawText = Driver.FindElement(MenuCountChipLocator).Text ?? string.Empty;
+            return Regex.Replace(rawText, @"\s+", " ").Trim();
+        }
 
         public bool IsSearchBoxDisplayed() => Driver.FindElement(SearchBoxLocator).Displayed;
 
