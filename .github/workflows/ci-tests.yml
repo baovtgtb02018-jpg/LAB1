@@ -34,6 +34,7 @@ jobs:
           dotnet test CafePolyAutomationTest/CafePolyAutomationTest.csproj \
             --no-build \
             --configuration Release \
+            --filter 'FullyQualifiedName!~TC23' \
             --logger "trx;LogFileName=LatestTestReport.trx" \
             --results-directory CafePolyAutomationTest/TestResults \
             -- TestRunParameters.Parameter\(name=\"Headless\",value=\"true\"\)

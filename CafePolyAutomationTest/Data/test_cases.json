@@ -73,7 +73,7 @@
     "Section": "Đăng nhập hệ thống",
     "TestName": "TC07_DangNhap_ThanhCong_TaiKhoanQuanLy",
     "Precondition": "Mở trang /Account/Login; tài khoản quản lý hợp lệ lấy từ Data/users.json.",
-    "Steps": "1. Nhập Email và mật khẩu tài khoản quản lý.\n2. Nhấn nút đăng nhập.\n3. Kiểm tra menu quản trị (#adminDropdown).",
+    "Steps": "1. Nhập Email và mật khẩu tài khoản quản lý.\n2. Nhấn nút đăng nhập.\n3. Kiểm tra hiển thị menu/nhãn quản lý (#userMenuDropdown .badge-quanly hoặc #adminDropdown).",
     "ExpectedResult": "Đăng nhập thành công với tài khoản quản lý và hiển thị menu quản lý."
   },
   {
@@ -185,5 +185,71 @@
     "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
     "Steps": "1. Mở trang /CustomerOrder/Menu, không bấm lựa chọn nào.\n2. Đếm số món gợi ý đang hiển thị (.ai-suggest-item).",
     "ExpectedResult": "Không hiển thị món gợi ý nào."
+  },
+  {
+    "Id": "TC18",
+    "MethodName": "TC18_DangKy_MoTrangDangKy_HienThiFormDayDu",
+    "UseCase": "UC08 - Đăng ký tài khoản",
+    "TestType": "Positive",
+    "Section": "Đăng ký tài khoản",
+    "TestName": "TC18_DangKy_MoTrangDangKy_HienThiFormDayDu",
+    "Precondition": "Web CafePoly đang hoạt động.",
+    "Steps": "1. Mở trang /Account/Register.\n2. Kiểm tra URL, tiêu đề trang và nút đăng ký.",
+    "ExpectedResult": "URL chứa '/Account/Register', tiêu đề chứa 'Đăng Ký Thành Viên' và có nút 'Hoàn Tất Đăng Ký'."
+  },
+  {
+    "Id": "TC19",
+    "MethodName": "TC19_DangKy_BoTrongTatCaTruong_KhongDangKyDuoc",
+    "UseCase": "UC08 - Đăng ký tài khoản",
+    "TestType": "Negative",
+    "Section": "Đăng ký tài khoản",
+    "TestName": "TC19_DangKy_BoTrongTatCaTruong_KhongDangKyDuoc",
+    "Precondition": "Đang ở trang đăng ký.",
+    "Steps": "1. Để trống Họ và tên, Số điện thoại, Email, Mật khẩu, Xác nhận.\n2. Bấm 'Hoàn Tất Đăng Ký'.",
+    "ExpectedResult": "Không đăng ký được: vẫn ở trang đăng ký (có thông báo lỗi)."
+  },
+  {
+    "Id": "TC20",
+    "MethodName": "TC20_DangKy_XacNhanMatKhauKhongKhop_KhongDangKyDuoc",
+    "UseCase": "UC08 - Đăng ký tài khoản",
+    "TestType": "Negative",
+    "Section": "Đăng ký tài khoản",
+    "TestName": "TC20_DangKy_XacNhanMatKhauKhongKhop_KhongDangKyDuoc",
+    "Precondition": "Đang ở trang đăng ký.",
+    "Steps": "1. Nhập thông tin hợp lệ nhưng mật khẩu xác nhận khác mật khẩu.\n2. Bấm 'Hoàn Tất Đăng Ký'.",
+    "ExpectedResult": "Không đăng ký được: vẫn ở trang đăng ký (có thông báo lỗi)."
+  },
+  {
+    "Id": "TC21",
+    "MethodName": "TC21_DangKy_EmailSaiDinhDang_KhongDangKyDuoc",
+    "UseCase": "UC08 - Đăng ký tài khoản",
+    "TestType": "Negative",
+    "Section": "Đăng ký tài khoản",
+    "TestName": "TC21_DangKy_EmailSaiDinhDang_KhongDangKyDuoc",
+    "Precondition": "Đang ở trang đăng ký.",
+    "Steps": "1. Nhập email sai định dạng (không có @), các trường khác hợp lệ.\n2. Bấm 'Hoàn Tất Đăng Ký'.",
+    "ExpectedResult": "Không đăng ký được: vẫn ở trang đăng ký (có thông báo lỗi)."
+  },
+  {
+    "Id": "TC22",
+    "MethodName": "TC22_DangKy_EmailDaTonTai_KhongDangKyDuoc",
+    "UseCase": "UC08 - Đăng ký tài khoản",
+    "TestType": "Negative",
+    "Section": "Đăng ký tài khoản",
+    "TestName": "TC22_DangKy_EmailDaTonTai_KhongDangKyDuoc",
+    "Precondition": "Tài khoản khách hàng của nhóm đã tồn tại trong hệ thống.",
+    "Steps": "1. Nhập email của tài khoản khách hàng đã có, các trường khác hợp lệ.\n2. Bấm 'Hoàn Tất Đăng Ký'.",
+    "ExpectedResult": "Không đăng ký được: vẫn ở trang đăng ký (có thông báo email đã tồn tại)."
+  },
+  {
+    "Id": "TC23",
+    "MethodName": "TC23_DangKy_ThongTinHopLe_DangKyThanhCong",
+    "UseCase": "UC08 - Đăng ký tài khoản",
+    "TestType": "Positive",
+    "Section": "Đăng ký tài khoản",
+    "TestName": "TC23_DangKy_ThongTinHopLe_DangKyThanhCong",
+    "Precondition": "Đang ở trang đăng ký. Test tạo tài khoản thật nên chỉ chạy khi chọn riêng (Explicit).",
+    "Steps": "1. Nhập họ tên, số điện thoại, email mới (tạo theo thời gian), mật khẩu và xác nhận khớp nhau.\n2. Bấm 'Hoàn Tất Đăng Ký'.",
+    "ExpectedResult": "Đăng ký thành công: trình duyệt rời khỏi trang đăng ký."
   }
 ]

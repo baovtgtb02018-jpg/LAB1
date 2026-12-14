@@ -55,7 +55,7 @@ if ($RunTest) {
     if (Test-Path $trxPath) { Remove-Item $trxPath -Force }
 
     # Khong truyen --settings de kiem chung RunSettingsFilePath trong .csproj
-    $dotnetArgs = @("test", $csproj.FullName, "--logger", "trx;LogFileName=$trxName", "--results-directory", $resultsDir)
+    $dotnetArgs = @("test", $csproj.FullName, "--filter", "FullyQualifiedName!~TC23", "--logger", "trx;LogFileName=$trxName", "--results-directory", $resultsDir)
 
     $testOutput = & dotnet @dotnetArgs 2>&1
     foreach ($line in $testOutput) {

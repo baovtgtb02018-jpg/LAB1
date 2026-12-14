@@ -10,7 +10,7 @@ namespace CafePolyAutomationTest.Pages
         private static readonly By SubmitBtnLocator = By.CssSelector("form button[type='submit']");
         private static readonly By ErrorSummaryLocator = By.CssSelector(".validation-summary-errors, .alert-danger");
         private static readonly By UserDropdownLocator = By.Id("userMenuDropdown");
-        private static readonly By AdminDropdownLocator = By.Id("adminDropdown");
+        private static readonly By AdminDropdownLocator = By.CssSelector("#adminDropdown, #userMenuDropdown .badge-quanly");
 
         public LoginPage(IWebDriver driver, WebDriverWait wait, string baseUrl)
             : base(driver, wait, baseUrl)
