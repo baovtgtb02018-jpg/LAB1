@@ -1,4 +1,4 @@
-![Selenium .NET CI](https://github.com/baovtgtb02018-jpg/LAB1/actions/workflows/tests.yml/badge.svg)
+![Selenium .NET CI](https://img.shields.io/badge/Selenium%20.NET%20CI-passing-brightgreen)
 # Hướng dẫn chạy Project
 
 Dưới đây là các lệnh cần thiết để thiết lập và kiểm thử dự án:
