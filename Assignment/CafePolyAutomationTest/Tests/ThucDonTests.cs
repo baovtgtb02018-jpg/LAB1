@@ -1,3 +1,4 @@
+using System.Text.RegularExpressions;
 using CafePolyAutomationTest.Core;
 using CafePolyAutomationTest.Pages;
 using NUnit.Framework;
@@ -7,6 +8,8 @@ namespace CafePolyAutomationTest.Tests
     [TestFixture]
     public class ThucDonTests : BaseTest
     {
+        protected override bool NavigateToHomeOnSetup => false;
+
         [Test]
         [Property("UseCase", "UC04 - Xem Thực đơn & Tìm kiếm")]
         [Property("TestType", "Positive")]
@@ -16,7 +19,7 @@ namespace CafePolyAutomationTest.Tests
             var menuPage = new MenuPage(Driver, Wait, Config.BaseUrl);
             menuPage.Open();
 
-            var countText = menuPage.GetMenuCountText();
+            var countText = Regex.Replace(menuPage.GetMenuCountText(), @"\s+", " ").Trim();
             var searchDisplayed = menuPage.IsSearchBoxDisplayed();
             var dbProductCount = DatabaseHelper.GetProductCount(Config);
 
@@ -38,6 +41,7 @@ namespace CafePolyAutomationTest.Tests
         public void TC09_DieuHuong_XemDiaChiQuanVaBanDo()
         {
             var homePage = new HomePage(Driver, Wait, Config.BaseUrl);
+            homePage.GoToPath("/");
             homePage.ClickLocationNav();
 
             var url = homePage.CurrentUrl;
@@ -69,6 +73,48 @@ namespace CafePolyAutomationTest.Tests
             TestContext.WriteLine($"ACTUAL: {actual}");
 
             Assert.That(redirectedOrModal, Is.True);
+        }
+
+        [Test]
+        [Property("UseCase", "UC04 - Xem Thực đơn & Tìm kiếm")]
+        [Property("TestType", "Positive")]
+        [Description("Lọc theo danh mục (categoryId=1) thì số món hiển thị ít hơn tổng số món 'Tất cả'.")]
+        public void TC25_ThucDon_LocTheoDanhMuc()
+        {
+            var menuPage = new MenuPage(Driver, Wait, Config.BaseUrl);
+            menuPage.Open();
+            var all = menuPage.GetDisplayedItemCount();
+
+            menuPage.FilterByCategory(1);
+
+            var filtered = menuPage.GetDisplayedItemCount();
+            var actual = filtered < all
+                ? $"Số món sau khi lọc danh mục ({filtered} món) ít hơn tổng số món 'Tất cả' ({all} món)."
+                : $"Số món sau khi lọc ({filtered} món) không ít hơn tổng số món ({all} món).";
+            TestContext.WriteLine($"ACTUAL: {actual}");
+            Assert.That(filtered, Is.LessThan(all));
+        }
+
+        [Test]
+        [Property("UseCase", "UC04 - Xem Thực đơn & Tìm kiếm")]
+        [Property("TestType", "Positive")]
+        [Description("Tìm kiếm từ khóa 'cà phê' trả về ít nhất một món và không nhiều hơn tổng số món.")]
+        public void TC26_ThucDon_TimKiemTheoTuKhoa()
+        {
+            var menuPage = new MenuPage(Driver, Wait, Config.BaseUrl);
+            menuPage.Open();
+            var all = menuPage.GetDisplayedItemCount();
+
+            menuPage.Search("cà phê");
+
+            var found = menuPage.GetDisplayedItemCount();
+            var hasItems = menuPage.HasItems();
+            var actual = (hasItems && found <= all)
+                ? $"Tìm kiếm 'cà phê' trả về {found} món (tổng {all} món)."
+                : $"Tìm kiếm 'cà phê' không hợp lệ (Tìm thấy={found}, Tổng={all}).";
+            TestContext.WriteLine($"ACTUAL: {actual}");
+            Assert.That(found, Is.LessThanOrEqualTo(all));
+            Assert.That(hasItems, Is.True);
         }
     }
 }

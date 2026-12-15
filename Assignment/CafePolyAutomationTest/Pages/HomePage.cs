@@ -1,3 +1,4 @@
+using System.Linq;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -17,9 +18,18 @@ namespace CafePolyAutomationTest.Pages
         {
         }
 
-        public bool IsExploreMenuButtonDisplayed() => Driver.FindElement(ExploreMenuBtnLocator).Displayed;
+        public bool IsExploreMenuButtonDisplayed() => WaitForDisplayed(ExploreMenuBtnLocator);
 
-        public bool IsBookTableButtonDisplayed() => Driver.FindElement(BookTableBtnLocator).Displayed;
+        public bool IsBookTableButtonDisplayed() => WaitForDisplayed(BookTableBtnLocator);
+
+        private bool WaitForDisplayed(By locator)
+        {
+            return Wait.Until(d =>
+            {
+                var el = d.FindElements(locator).FirstOrDefault();
+                return el != null && el.Displayed;
+            });
+        }
 
         public void ClickMenuNav() => Driver.FindElement(NavMenuLinkLocator).Click();
 

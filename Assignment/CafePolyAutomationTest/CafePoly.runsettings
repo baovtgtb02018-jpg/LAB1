@@ -7,7 +7,7 @@
   </RunConfiguration>
   <NUnit>
     <NumberOfTestWorkers>1</NumberOfTestWorkers>
-    <DefaultTimeout>120000</DefaultTimeout>
+    <DefaultTimeout>180000</DefaultTimeout>
   </NUnit>
   <TestRunParameters>
     <Parameter name="BaseUrl" value="http://cafepoly.runasp.net" />
@@ -27,5 +27,7 @@
     <Parameter name="CustomerPassword" value="" />
     <Parameter name="ManagerEmail" value="" />
     <Parameter name="ManagerPassword" value="" />
+    <Parameter name="DbMenuTable" value="drinks" />
+    <Parameter name="DbMenuNameColumn" value="name" />
   </TestRunParameters>
 </RunSettings>

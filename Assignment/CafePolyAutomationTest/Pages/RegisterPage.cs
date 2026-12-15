@@ -1,5 +1,3 @@
-using System;
-using System.Linq;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -7,13 +5,14 @@ namespace CafePolyAutomationTest.Pages
 {
     public class RegisterPage : BasePage
     {
+        // Id lấy từ F12 trang /Account/Register
         private static readonly By FullNameInputLocator = By.Id("FullName");
         private static readonly By PhoneInputLocator = By.Id("Phone");
         private static readonly By EmailInputLocator = By.Id("Email");
         private static readonly By PasswordInputLocator = By.Id("Password");
         private static readonly By ConfirmPasswordInputLocator = By.Id("ConfirmPassword");
-        private static readonly By SubmitBtnLocator = By.CssSelector("form[action='/Account/Register'] button[type='submit']");
-        private static readonly By ErrorLocator = By.CssSelector(".validation-summary-errors, .alert-danger, span.field-validation-error");
+        private static readonly By SubmitBtnLocator = By.XPath("//button[@type='submit' and contains(normalize-space(.),'Hoàn Tất Đăng Ký')]");
+        private static readonly By ErrorLocator = By.CssSelector(".validation-summary-errors, .field-validation-error, .text-danger, .alert-danger");
 
         public RegisterPage(IWebDriver driver, WebDriverWait wait, string baseUrl)
             : base(driver, wait, baseUrl)
@@ -24,33 +23,28 @@ namespace CafePolyAutomationTest.Pages
 
         public void Register(string fullName, string phone, string email, string password, string confirmPassword)
         {
-            FillField(FullNameInputLocator, fullName);
-            FillField(PhoneInputLocator, phone);
-            FillField(EmailInputLocator, email);
-            FillField(PasswordInputLocator, password);
-            FillField(ConfirmPasswordInputLocator, confirmPassword);
-
-            var submitBtn = Wait.Until(d => d.FindElement(SubmitBtnLocator));
-            ((IJavaScriptExecutor)Driver).ExecuteScript("arguments[0].scrollIntoView({block:'center'});", submitBtn);
-            submitBtn.Click();
+            Type(FullNameInputLocator, fullName);
+            Type(PhoneInputLocator, phone);
+            Type(EmailInputLocator, email);
+            Type(PasswordInputLocator, password);
+            Type(ConfirmPasswordInputLocator, confirmPassword);
+            Click(SubmitBtnLocator);
         }
 
-        public bool IsErrorDisplayed()
+        public bool IsErrorMessageDisplayed()
         {
-            var shortWait = new WebDriverWait(Driver, TimeSpan.FromSeconds(5));
-            shortWait.IgnoreExceptionTypes(typeof(NoSuchElementException), typeof(StaleElementReferenceException));
-            return shortWait.Until(d =>
-                d.FindElements(ErrorLocator).Any(e => e.Displayed && !string.IsNullOrWhiteSpace(e.Text)));
-        }
-
-        private void FillField(By locator, string value)
-        {
-            var el = Wait.Until(d => d.FindElement(locator));
-            el.Clear();
-            if (!string.IsNullOrEmpty(value))
+            try
             {
-                el.SendKeys(value);
+                return Wait.Until(d => d.FindElements(ErrorLocator)
+                    .Any(e => e.Displayed && !string.IsNullOrWhiteSpace(e.Text)));
+            }
+            catch (WebDriverTimeoutException)
+            {
+                return false;
             }
         }
+
+        /// <summary>Tên mà DangKyTests (TC18-TC23) gọi; dùng chung logic với IsErrorMessageDisplayed().</summary>
+        public bool IsErrorDisplayed() => IsErrorMessageDisplayed();
     }
 }

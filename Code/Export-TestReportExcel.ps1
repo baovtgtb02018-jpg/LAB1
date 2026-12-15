@@ -7,7 +7,16 @@ $ErrorActionPreference = "Stop"
 [Console]::OutputEncoding = [System.Text.Encoding]::UTF8
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$csproj = Get-ChildItem -Path $scriptDir -Filter "CafePolyAutomationTest.csproj" -Recurse | Select-Object -First 1
+$searchRoot = $scriptDir
+$csproj = Get-ChildItem -Path $searchRoot -Filter "CafePolyAutomationTest.csproj" -Recurse | Select-Object -First 1
+
+if (-not $csproj) {
+    $parentDir = Split-Path -Parent $scriptDir
+    if ($parentDir) {
+        $csproj = Get-ChildItem -Path $parentDir -Filter "CafePolyAutomationTest.csproj" -Recurse | Select-Object -First 1
+        if ($csproj) { $searchRoot = $parentDir }
+    }
+}
 
 if (-not $csproj) {
     Write-Host "Khong tim thay file CafePolyAutomationTest.csproj trong thu muc!" -ForegroundColor Red
@@ -21,19 +30,16 @@ if (-not (Test-Path $resultsDir)) { New-Item -ItemType Directory -Path $resultsD
 $dataDir = Join-Path $projectDir "Data"
 $testCasesJsonPath = Join-Path $dataDir "test_cases.json"
 $appSettingsPath = Join-Path $projectDir "appsettings.json"
-$reportGenProj = Join-Path (Join-Path $scriptDir "ReportGenerator") "ReportGenerator.csproj"
+$reportGenProj = Join-Path (Join-Path $searchRoot "ReportGenerator") "ReportGenerator.csproj"
 
-$trxName = "LatestTestReport.trx"
+$runStamp = Get-Date -Format "dd-MM-yyyy_HH'h'mm'p'ss's'"
+$runDateTimeDisplay = Get-Date -Format "dd/MM/yyyy HH:mm:ss"
+$trxName = "TestReport_$runStamp.trx"
 $trxPath = Join-Path $resultsDir $trxName
-
-$runStamp = Get-Date -Format "yyyyMMdd_HHmmss_fff"
 $logPath = Join-Path $resultsDir ("NhatKy_" + $runStamp + ".log")
 
-# Don dep rac: log cu, thu muc mang ten may ca nhan (DELL_*...) va thu muc "In" cua TRX
+# Chi don dep thu muc rac tam thoi sinh ra boi TRX; GIU NGUYEN cac file bao cao & log cu
 function Clear-ResultsJunk {
-    Get-ChildItem -Path $resultsDir -Filter "NhatKy_*.log" -File -ErrorAction SilentlyContinue |
-        Where-Object { $_.FullName -ne $logPath } |
-        Remove-Item -Force -ErrorAction SilentlyContinue
     Get-ChildItem -Path $resultsDir -Directory -ErrorAction SilentlyContinue |
         Where-Object { $_.Name -match '^.+_\d{4}-\d{2}-\d{2}_\d{2}_\d{2}_\d{2}$' -or $_.Name -like 'DELL_*' -or $_.Name -eq 'In' } |
         Remove-Item -Recurse -Force -ErrorAction SilentlyContinue
@@ -135,13 +141,60 @@ $failed = [int]$counters.failed
 $other = $total - $passed - $failed
 if ($other -lt 0) { $other = 0 }
 $passRate = if ($total -gt 0) { [math]::Round(($passed / $total) * 100, 2) } else { 0 }
-$startTimeDisplay = if ($timesNode -and $timesNode.start) { $timesNode.start } else { (Get-Date -Format "yyyy-MM-dd HH:mm:ss zzz") }
+$startTimeDisplay = if ($timesNode -and $timesNode.start) {
+    try { ([DateTimeOffset]::Parse($timesNode.start)).ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss") } catch { $runDateTimeDisplay }
+} else {
+    $runDateTimeDisplay
+}
 
+function Format-FriendlyErrorMessage {
+    param([string]$RawError)
+    if ([string]::IsNullOrWhiteSpace($RawError)) { return "" }
+
+    if ($RawError -match "NoSuchElementException|Unable to locate element") {
+        $elName = "cần kiểm tra"
+        if ($RawError -match '"selector"\s*:\s*"([^"]+)"') {
+            $elName = $Matches[1].Trim()
+        } elseif ($RawError -match 'Unable to locate element:\s*([^\r\n;]+)') {
+            $elName = $Matches[1].Trim()
+        }
+        return "Không tìm thấy nút/phần tử '$elName' trên trang (trang web tải chậm hoặc giao diện đã thay đổi)."
+    }
+
+    if ($RawError -match "WebDriverTimeoutException|Timed out|Timeout") {
+        return "Quá thời gian chờ tải trang/phần tử (Timeout) do mạng chậm hoặc server phản hồi lâu."
+    }
+
+    if ($RawError -match "SqlException") {
+        return "Lỗi kết nối hoặc truy vấn cơ sở dữ liệu SQL Server."
+    }
+
+    if ($RawError -match "AssertionException|Assert\.That" -or ($RawError -match "Expected:" -and $RawError -match "But was:")) {
+        if ($RawError -match "Expected:\s*([^\r\n]+)" -and $RawError -match "But was:\s*([^\r\n]+)") {
+            $expMatch = [regex]::Match($RawError, "Expected:\s*([^\r\n]+)")
+            $wasMatch = [regex]::Match($RawError, "But was:\s*([^\r\n]+)")
+            return "Kết quả không khớp kỳ vọng (Mong đợi: $($expMatch.Groups[1].Value.Trim()) | Thực tế: $($wasMatch.Groups[1].Value.Trim()))."
+        }
+        return "Kết quả thực tế không khớp với kết quả mong đợi."
+    }
+
+    $cleaned = [regex]::Replace($RawError, "\(Session info:.*?\)", "", [System.Text.RegularExpressions.RegexOptions]::Singleline).Trim()
+    $firstLine = ($cleaned -split "`r?`n" | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | Select-Object -First 1)
+    if ($firstLine) { return $firstLine.Trim() }
+    return "Kiểm thử thất bại do lỗi không xác định."
+}
+
+$sqlStatus = "Chưa kiểm tra / Bỏ qua"
 $rows = @()
 $totalSeconds = 0.0
 foreach ($res in $results) {
     $testName = $res.testName
     $outcome = $res.outcome
+    $testDateTime = if ($res.startTime) {
+        try { ([DateTimeOffset]::Parse($res.startTime)).ToLocalTime().ToString("dd/MM/yyyy HH:mm:ss") } catch { $startTimeDisplay }
+    } else {
+        $startTimeDisplay
+    }
     $durationStr = $res.duration
     $durSec = 0.0
     if ($durationStr) {
@@ -173,6 +226,13 @@ foreach ($res in $results) {
         elseif ($trimmed -match "^META_TESTTYPE:\s*(.+)$") { $metaTestType = $Matches[1].Trim() }
         elseif ($trimmed -match "^META_DESCRIPTION:\s*(.+)$") { $metaDesc = $Matches[1].Trim() }
         elseif ($trimmed -match "^SCREENSHOT:\s*(.+)$") { $screenshotRel = $Matches[1].Trim() }
+        elseif ($trimmed -match "^DB:\s*Ket noi SQL Server thanh cong\s*\(Database=([^)]+)\)") {
+            $sqlStatus = "Đã kết nối ($($Matches[1]))"
+        } elseif ($trimmed -match "^DB:\s*(.+)$" -and $sqlStatus -eq "Chưa kiểm tra / Bỏ qua") {
+            if ($trimmed -match "Bo qua|chua cau hinh|placeholder") {
+                $sqlStatus = "Chưa cấu hình (Bỏ qua)"
+            }
+        }
     }
 
     if ([string]::IsNullOrWhiteSpace($screenshotRel)) {
@@ -182,10 +242,11 @@ foreach ($res in $results) {
         }
     }
 
+    $friendlyErr = Format-FriendlyErrorMessage $errMsg
     $actualResult = if (-not [string]::IsNullOrWhiteSpace($actualFromStdOut)) {
         $actualFromStdOut
-    } elseif ($errMsg) {
-        $errMsg
+    } elseif ($friendlyErr) {
+        $friendlyErr
     } else {
         "$outcome (NUnit)"
     }
@@ -222,6 +283,7 @@ foreach ($res in $results) {
         Steps          = $steps
         ExpectedResult = $expected
         ActualResult   = $actualResult
+        TestDateTime   = $testDateTime
         Outcome        = $outcome
         DurationSec    = $durSec
         ErrorMessage   = $errMsg
@@ -233,8 +295,8 @@ $totalSecondsRounded = [math]::Round($totalSeconds, 1)
 $distinctClasses = ($rows | Select-Object -ExpandProperty ClassName -Unique)
 $classCount = @($distinctClasses).Count
 
-# ==================== 1. XUAT TESTREPORT.HTML ====================
-$htmlPath = Join-Path $resultsDir "TestReport.html"
+# ==================== 1. XUAT TESTREPORT_<STAMP>.HTML ====================
+$htmlPath = Join-Path $resultsDir "TestReport_$runStamp.html"
 Write-Log "Dang tao bao cao HTML: $htmlPath"
 
 function Escape-Html {
@@ -250,7 +312,7 @@ foreach ($cls in ($distinctClasses | Sort-Object)) {
     [void]$groupsHtml.AppendLine("<div class='class-section'>")
     [void]$groupsHtml.AppendLine("  <div class='class-header'>$(Escape-Html $cls)</div>")
     [void]$groupsHtml.AppendLine("  <table>")
-    [void]$groupsHtml.AppendLine("    <thead><tr><th style='width:4%'>STT</th><th style='width:6%'>Mã</th><th style='width:12%'>Use Case</th><th style='width:7%'>Loại</th><th style='width:14%'>Ca kiểm thử</th><th style='width:17%'>Kết quả mong đợi</th><th style='width:18%'>Kết quả thực tế</th><th style='width:8%'>Trạng thái</th><th style='width:5%'>Giây</th><th style='width:9%'>Ảnh chụp</th></tr></thead>")
+    [void]$groupsHtml.AppendLine("    <thead><tr><th style='width:3%'>STT</th><th style='width:5%'>Mã</th><th style='width:11%'>Use Case</th><th style='width:6%'>Loại</th><th style='width:13%'>Ca kiểm thử</th><th style='width:15%'>Kết quả mong đợi</th><th style='width:17%'>Kết quả thực tế</th><th style='width:10%'>Ngày &amp; Giờ test</th><th style='width:7%'>Trạng thái</th><th style='width:4%'>Giây</th><th style='width:9%'>Ảnh chụp</th></tr></thead>")
     [void]$groupsHtml.AppendLine("    <tbody>")
     foreach ($r in $clsRows) {
         $rowCls = if ($r.Outcome -eq "Passed") { "row-pass" } else { "row-fail" }
@@ -269,6 +331,7 @@ foreach ($cls in ($distinctClasses | Sort-Object)) {
         [void]$groupsHtml.AppendLine("        <td><strong>$(Escape-Html $r.TestName)</strong></td>")
         [void]$groupsHtml.AppendLine("        <td>$(Escape-Html $r.ExpectedResult)</td>")
         [void]$groupsHtml.AppendLine("        <td>$(Escape-Html $r.ActualResult)</td>")
+        [void]$groupsHtml.AppendLine("        <td>$(Escape-Html $r.TestDateTime)</td>")
         [void]$groupsHtml.AppendLine("        <td class='status-cell'>$(Escape-Html $r.Outcome)</td>")
         [void]$groupsHtml.AppendLine("        <td>$($r.DurationSec)</td>")
         [void]$groupsHtml.AppendLine("        <td>$shotHtml</td>")
@@ -323,7 +386,7 @@ $htmlContent = @"
     <h1>Test Report</h1>
     <div class="subtitle">
       <strong>$(Escape-Html $appConfig.ProjectName)</strong> | $(Escape-Html $appConfig.GroupName) | URL: $(Escape-Html $appConfig.BaseUrl)<br />
-      Bắt đầu: $(Escape-Html $startTimeDisplay) | Môi trường: $(Escape-Html $appConfig.Environment) | Trình duyệt: $(Escape-Html $appConfig.Browser)
+      Ngày giờ chạy: $(Escape-Html $startTimeDisplay) | Trạng thái SQL Server: $(Escape-Html $sqlStatus) | Môi trường: $(Escape-Html $appConfig.Environment) | Trình duyệt: $(Escape-Html $appConfig.Browser)
     </div>
     <div class="cards">
       <div class="card"><div class="card-label">Test Classes</div><div class="card-value">$classCount</div></div>
@@ -340,8 +403,8 @@ $htmlContent = @"
 "@
 Set-Content -Path $htmlPath -Value $htmlContent -Encoding UTF8
 
-# ==================== 2. XUAT TESTREPORT.PDF (CROSS-PLATFORM) ====================
-$pdfPath = Join-Path $resultsDir "TestReport.pdf"
+# ==================== 2. XUAT TESTREPORT_<STAMP>.PDF (CROSS-PLATFORM) ====================
+$pdfPath = Join-Path $resultsDir "TestReport_$runStamp.pdf"
 Write-Log "Dang xuat bao cao PDF tu HTML: $pdfPath"
 
 $pdfBrowser = $null
@@ -374,14 +437,14 @@ if ($pdfBrowser) {
     Write-Log "CANH BAO: Khong tim thay Chrome/Edge/Chromium de xuat PDF."
 }
 
-# ==================== 3. XUAT TESTREPORT.XLSX (CLOSEDXML CROSS-PLATFORM) ====================
-$excelPath = Join-Path $resultsDir "TestReport.xlsx"
+# ==================== 3. XUAT TESTREPORT_<STAMP>.XLSX (CLOSEDXML CROSS-PLATFORM) ====================
+$excelPath = Join-Path $resultsDir "TestReport_$runStamp.xlsx"
 $tempJsonPath = Join-Path $resultsDir "_report_payload.json"
-Write-Log "Dang xuat bao cao Excel (ClosedXML 12 cot): $excelPath"
+Write-Log "Dang xuat bao cao Excel (ClosedXML 13 cot): $excelPath"
 
 $payload = [PSCustomObject]@{
     Title    = "TEST CASE & KẾT QUẢ - $($appConfig.ProjectName.ToUpper())"
-    Subtitle = "$($appConfig.GroupName) | URL: $($appConfig.BaseUrl) | Tổng: $total | Passed: $passed | Failed: $failed | Tỷ lệ: $passRate% | Ngày chạy: $(Get-Date -Format 'dd/MM/yyyy HH:mm:ss')"
+    Subtitle = "$($appConfig.GroupName) | URL: $($appConfig.BaseUrl) | Ngày giờ chạy: $startTimeDisplay | SQL Server: $sqlStatus | Tổng: $total | Passed: $passed | Failed: $failed | Tỷ lệ: $passRate%"
     Rows     = $rows
 }
 

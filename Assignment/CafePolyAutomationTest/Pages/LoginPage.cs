@@ -1,3 +1,5 @@
+using System;
+using System.Linq;
 using OpenQA.Selenium;
 using OpenQA.Selenium.Support.UI;
 
@@ -11,6 +13,7 @@ namespace CafePolyAutomationTest.Pages
         private static readonly By ErrorSummaryLocator = By.CssSelector(".validation-summary-errors, .alert-danger");
         private static readonly By UserDropdownLocator = By.Id("userMenuDropdown");
         private static readonly By AdminDropdownLocator = By.CssSelector("#adminDropdown, #userMenuDropdown .badge-quanly");
+        private static readonly By LogoutLinkLocator = By.XPath("//form[contains(@action,'Logout')]//button[@type='submit'] | //button[contains(@class,'dropdown-item') and contains(normalize-space(.),'Đăng xuất')]");
 
         public LoginPage(IWebDriver driver, WebDriverWait wait, string baseUrl)
             : base(driver, wait, baseUrl)
@@ -21,7 +24,9 @@ namespace CafePolyAutomationTest.Pages
 
         public void Login(string email, string password)
         {
-            Driver.FindElement(EmailInputLocator).SendKeys(email);
+            var emailInput = Wait.Until(d => d.FindElement(EmailInputLocator));
+            emailInput.Clear();
+            emailInput.SendKeys(email);
             Driver.FindElement(PasswordInputLocator).SendKeys(password);
             Driver.FindElement(SubmitBtnLocator).Click();
         }
@@ -37,6 +42,56 @@ namespace CafePolyAutomationTest.Pages
             IWebElement userDropdown = Wait.Until(d => d.FindElement(UserDropdownLocator));
             return userDropdown.Displayed;
         }
+
+        /// <summary>Mở menu người dùng rồi bấm Đăng xuất.</summary>
+        public void Logout()
+        {
+            var js = (IJavaScriptExecutor)Driver;
+            Wait.Until(d =>
+                Equals(js.ExecuteScript("return document.readyState === 'complete' && typeof bootstrap !== 'undefined';"), true));
+
+            var dropdownEl = WaitVisible(UserDropdownLocator);
+            dropdownEl.Click();
+            System.Threading.Thread.Sleep(250);
+
+            var logoutBtn = Driver.FindElements(LogoutLinkLocator)
+                .FirstOrDefault(e => e.Displayed && e.Enabled);
+            if (logoutBtn == null)
+            {
+                js.ExecuteScript("bootstrap.Dropdown.getOrCreateInstance(arguments[0]).show();", dropdownEl);
+                logoutBtn = WaitVisible(LogoutLinkLocator);
+            }
+
+            logoutBtn.Click();
+
+            // Trong headless Chrome, thẻ <form class="d-inline w-100"> bên trong Popper dropdown đôi khi không nhận native click.
+            var origWait = Driver.Manage().Timeouts().ImplicitWait;
+            try
+            {
+                Driver.Manage().Timeouts().ImplicitWait = TimeSpan.Zero;
+                var end = DateTime.UtcNow.AddSeconds(2);
+                while (DateTime.UtcNow < end)
+                {
+                    if (Driver.FindElements(UserDropdownLocator).Count == 0)
+                        return;
+                    System.Threading.Thread.Sleep(200);
+                }
+
+                var retryBtn = Driver.FindElements(LogoutLinkLocator).FirstOrDefault();
+                if (retryBtn != null)
+                {
+                    js.ExecuteScript("arguments[0].click();", retryBtn);
+                }
+            }
+            finally
+            {
+                Driver.Manage().Timeouts().ImplicitWait = origWait;
+            }
+        }
+
+        /// <summary>Menu người dùng biến mất sau khi đăng xuất.</summary>
+        public bool IsLoggedOut() =>
+            Wait.Until(d => d.FindElements(UserDropdownLocator).Count == 0);
 
         public bool IsAdminMenuDisplayed()
         {

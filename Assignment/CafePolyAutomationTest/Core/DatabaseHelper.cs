@@ -26,6 +26,25 @@ namespace CafePolyAutomationTest.Core
                    || connectionString.Contains("YOUR_", StringComparison.OrdinalIgnoreCase);
         }
 
+        public static bool IsConfigured(TestConfig config) => !IsPlaceholder(ResolveConnectionString(config));
+
+        /// <summary>Đọc danh sách tên món từ SQL Server (bảng DbMenuTable / cột DbMenuNameColumn).</summary>
+        public static List<string> GetMenuNames(TestConfig config)
+        {
+            var table = TestContext.Parameters.Get("DbMenuTable") ?? "drinks";
+            var column = TestContext.Parameters.Get("DbMenuNameColumn") ?? "name";
+            using var conn = OpenConnection(config);
+            var sql = $"SELECT [{column.Replace("]", "")}] FROM [{table.Replace("]", "")}]";
+            using var cmd = new SqlCommand(sql, conn) { CommandTimeout = 10 };
+            var names = new List<string>();
+            using var reader = cmd.ExecuteReader();
+            while (reader.Read())
+            {
+                if (!reader.IsDBNull(0)) names.Add(reader.GetString(0).Trim());
+            }
+            return names;
+        }
+
         private static SqlConnection OpenConnection(TestConfig config)
         {
             var connStr = ResolveConnectionString(config);

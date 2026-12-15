@@ -73,8 +73,8 @@
     "Section": "Đăng nhập hệ thống",
     "TestName": "TC07_DangNhap_ThanhCong_TaiKhoanQuanLy",
     "Precondition": "Mở trang /Account/Login; tài khoản quản lý hợp lệ lấy từ Data/users.json.",
-    "Steps": "1. Nhập Email và mật khẩu tài khoản quản lý.\n2. Nhấn nút đăng nhập.\n3. Kiểm tra hiển thị menu/nhãn quản lý (#userMenuDropdown .badge-quanly hoặc #adminDropdown).",
-    "ExpectedResult": "Đăng nhập thành công với tài khoản quản lý và hiển thị menu quản lý."
+    "Steps": "1. Nhập Email và mật khẩu tài khoản quản lý.\n2. Nhấn nút đăng nhập.\n3. Kiểm tra giao diện quản trị (#adminDropdown hoặc #userMenuDropdown .badge-quanly).",
+    "ExpectedResult": "Đăng nhập thành công với tài khoản quản lý và hiển thị menu hoặc huy hiệu quản lý."
   },
   {
     "Id": "TC08",
@@ -123,68 +123,68 @@
   {
     "Id": "TC12",
     "MethodName": "TC12_TroLy_HienThiTieuDeVaBaLuaChonNhanh",
-    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "UseCase": "UC07 - Trợ lý gợi ý món (Chatbox AI)",
     "TestType": "Positive",
-    "Section": "Trợ lý gợi ý món",
+    "Section": "Trợ lý gợi ý món (Chatbox AI)",
     "TestName": "TC12_TroLy_HienThiTieuDeVaBaLuaChonNhanh",
-    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
-    "Steps": "1. Mở trang /CustomerOrder/Menu.\n2. Kiểm tra tiêu đề 'Hôm nay bạn cần gì?'.\n3. Kiểm tra 3 lựa chọn nhanh.",
-    "ExpectedResult": "Hiển thị tiêu đề và đủ 3 lựa chọn: 'Cần tỉnh táo chạy deadline', 'Giải nhiệt thanh mát', 'Béo ngậy ít đắng'."
+    "Precondition": "Đang ở trang Thực đơn /CustomerOrder/Menu; có nút mở chatbox (#cafeChatLauncher 'Hỗ trợ & Tư vấn').",
+    "Steps": "1. Mở trang Thực đơn.\n2. Bấm nút 'Hỗ trợ & Tư vấn' để mở Chatbox 'Trợ lý Cafe Nhóm 6'.\n3. Kiểm tra tiêu đề chatbox, ô nhập chat (#cafeChatInput) và các nút gợi ý nhanh (.cafe-chat-quick-btn).",
+    "ExpectedResult": "Hiển thị panel 'Trợ lý Cafe Nhóm 6', ô nhập chat và ít nhất 3 nút gợi ý nhanh."
   },
   {
     "Id": "TC13",
     "MethodName": "TC13_TroLy_ChonTinhTaoChayDeadline_GoiY2Den3Mon",
-    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "UseCase": "UC07 - Trợ lý gợi ý món (Chatbox AI)",
     "TestType": "Positive",
-    "Section": "Trợ lý gợi ý món",
+    "Section": "Trợ lý gợi ý món (Chatbox AI)",
     "TestName": "TC13_TroLy_ChonTinhTaoChayDeadline_GoiY2Den3Mon",
-    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
-    "Steps": "1. Bấm lựa chọn 'Cần tỉnh táo chạy deadline'.\n2. Chờ trợ lý trả kết quả.\n3. Đếm số món được gợi ý (.ai-suggest-item).",
-    "ExpectedResult": "Trợ lý gợi ý 2-3 món."
+    "Precondition": "Đang ở trang Thực đơn /CustomerOrder/Menu; đã mở Chatbox 'Trợ lý Cafe Nhóm 6'.",
+    "Steps": "1. Mở Chatbox 'Hỗ trợ & Tư vấn'.\n2. Bấm nút nhanh 'Xem menu nổi bật'.\n3. Chờ AI phản hồi và đếm số thẻ món (.cafe-chat-card).",
+    "ExpectedResult": "Chatbox phản hồi và hiển thị tối thiểu 2 thẻ món gợi ý."
   },
   {
     "Id": "TC14",
     "MethodName": "TC14_TroLy_ChonGiaiNhiet_GoiY2Den3Mon",
-    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "UseCase": "UC07 - Trợ lý gợi ý món (Chatbox AI)",
     "TestType": "Positive",
-    "Section": "Trợ lý gợi ý món",
+    "Section": "Trợ lý gợi ý món (Chatbox AI)",
     "TestName": "TC14_TroLy_ChonGiaiNhiet_GoiY2Den3Mon",
-    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
-    "Steps": "1. Bấm lựa chọn 'Giải nhiệt thanh mát'.\n2. Chờ trợ lý trả kết quả.\n3. Đếm số món được gợi ý (.ai-suggest-item).",
-    "ExpectedResult": "Trợ lý gợi ý 2-3 món."
+    "Precondition": "Đang ở trang Thực đơn /CustomerOrder/Menu; đã mở Chatbox 'Trợ lý Cafe Nhóm 6'.",
+    "Steps": "1. Mở Chatbox 'Hỗ trợ & Tư vấn'.\n2. Bấm nút nhanh 'Món mát dưới 45k'.\n3. Chờ AI phản hồi và đếm số thẻ món (.cafe-chat-card).",
+    "ExpectedResult": "Chatbox phản hồi và hiển thị tối thiểu 2 thẻ món giải nhiệt gợi ý."
   },
   {
     "Id": "TC15",
     "MethodName": "TC15_TroLy_ChonBeoNgayItDang_GoiY2Den3Mon",
-    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "UseCase": "UC07 - Trợ lý gợi ý món (Chatbox AI)",
     "TestType": "Positive",
-    "Section": "Trợ lý gợi ý món",
+    "Section": "Trợ lý gợi ý món (Chatbox AI)",
     "TestName": "TC15_TroLy_ChonBeoNgayItDang_GoiY2Den3Mon",
-    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
-    "Steps": "1. Bấm lựa chọn 'Béo ngậy ít đắng'.\n2. Chờ trợ lý trả kết quả.\n3. Đếm số món được gợi ý (.ai-suggest-item).",
-    "ExpectedResult": "Trợ lý gợi ý 2-3 món."
+    "Precondition": "Đang ở trang Thực đơn /CustomerOrder/Menu; đã mở Chatbox 'Trợ lý Cafe Nhóm 6'.",
+    "Steps": "1. Mở Chatbox 'Hỗ trợ & Tư vấn'.\n2. Nhập 'Tư vấn giúp mình món béo ngậy ít đắng' vào #cafeChatInput và bấm gửi.\n3. Chờ AI phản hồi và đếm số thẻ món (.cafe-chat-card).",
+    "ExpectedResult": "Chatbox phản hồi và hiển thị tối thiểu 2 thẻ món gợi ý phù hợp."
   },
   {
     "Id": "TC16",
     "MethodName": "TC16_TroLy_DoiGu_DanhSachGoiYThayDoi",
-    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "UseCase": "UC07 - Trợ lý gợi ý món (Chatbox AI)",
     "TestType": "Positive",
-    "Section": "Trợ lý gợi ý món",
+    "Section": "Trợ lý gợi ý món (Chatbox AI)",
     "TestName": "TC16_TroLy_DoiGu_DanhSachGoiYThayDoi",
-    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
-    "Steps": "1. Bấm 'Cần tỉnh táo chạy deadline' và ghi lại danh sách món.\n2. Bấm 'Giải nhiệt thanh mát'.\n3. So sánh danh sách mới với danh sách cũ.",
-    "ExpectedResult": "Danh sách món gợi ý thay đổi và vẫn có 2-3 món."
+    "Precondition": "Đang ở trang Thực đơn /CustomerOrder/Menu; đã mở Chatbox 'Trợ lý Cafe Nhóm 6'.",
+    "Steps": "1. Mở Chatbox và bấm nút nhanh 'Xem menu nổi bật', ghi nhận phản hồi/gợi ý.\n2. Tiếp tục bấm nút nhanh 'Giờ mở cửa & Địa chỉ'.\n3. So sánh phản hồi mới với trước đó.",
+    "ExpectedResult": "Số tin nhắn phản hồi từ bot tăng lên và nội dung phản hồi mới khác với phản hồi trước đó."
   },
   {
     "Id": "TC17",
     "MethodName": "TC17_TroLy_ChuaChonGu_KhongHienThiMonGoiY",
-    "UseCase": "UC07 - Trợ lý gợi ý món",
+    "UseCase": "UC07 - Trợ lý gợi ý món (Chatbox AI)",
     "TestType": "Negative",
-    "Section": "Trợ lý gợi ý món",
+    "Section": "Trợ lý gợi ý món (Chatbox AI)",
     "TestName": "TC17_TroLy_ChuaChonGu_KhongHienThiMonGoiY",
-    "Precondition": "Đang ở trang Thực đơn (/CustomerOrder/Menu), khối trợ lý 'Hôm nay bạn cần gì?' hiển thị sẵn.",
-    "Steps": "1. Mở trang /CustomerOrder/Menu, không bấm lựa chọn nào.\n2. Đếm số món gợi ý đang hiển thị (.ai-suggest-item).",
-    "ExpectedResult": "Không hiển thị món gợi ý nào."
+    "Precondition": "Đang ở trang Thực đơn /CustomerOrder/Menu; vừa mở Chatbox 'Trợ lý Cafe Nhóm 6' lần đầu.",
+    "Steps": "1. Mở Chatbox 'Hỗ trợ & Tư vấn', không bấm nút nhanh hay gửi câu hỏi nào.\n2. Đếm số tin nhắn khách hàng, số lời chào bot và số thẻ món (.cafe-chat-card).",
+    "ExpectedResult": "Chưa có tin nhắn khách (0), chỉ có 1 lời chào của bot và 0 thẻ món gợi ý."
   },
   {
     "Id": "TC18",
@@ -251,5 +251,60 @@
     "Precondition": "Đang ở trang đăng ký. Test tạo tài khoản thật nên chỉ chạy khi chọn riêng (Explicit).",
     "Steps": "1. Nhập họ tên, số điện thoại, email mới (tạo theo thời gian), mật khẩu và xác nhận khớp nhau.\n2. Bấm 'Hoàn Tất Đăng Ký'.",
     "ExpectedResult": "Đăng ký thành công: trình duyệt rời khỏi trang đăng ký."
+  },
+  {
+    "Id": "TC24",
+    "MethodName": "TC24_DatBan_DienDayDuFormVaGui",
+    "UseCase": "UC06 - Đặt bàn trước",
+    "TestType": "Positive",
+    "Section": "Đặt bàn trước",
+    "TestName": "TC24_DatBan_DienDayDuFormVaGui",
+    "Precondition": "Web CafePoly đang hoạt động, có ít nhất một bàn khả dụng.",
+    "Steps": "1. Mở trang /Reservation/Book.\n2. Điền họ tên, SĐT, giờ đến theo giờ Việt Nam (UTC+7), chọn bàn khả dụng, số khách, ghi chú (tự đổi bàn/ngày nếu trùng lịch).\n3. Bấm xác nhận đặt bàn.",
+    "ExpectedResult": "Rời khỏi trang đặt bàn hoặc hiện thông báo thành công (lưu ý: tạo đơn đặt bàn thật)."
+  },
+  {
+    "Id": "TC25",
+    "MethodName": "TC25_ThucDon_LocTheoDanhMuc",
+    "UseCase": "UC04 - Xem Thực đơn & Tìm kiếm",
+    "TestType": "Positive",
+    "Section": "Thực đơn & Tìm kiếm",
+    "TestName": "TC25_ThucDon_LocTheoDanhMuc",
+    "Precondition": "Đang ở trang thực đơn.",
+    "Steps": "1. Mở /CustomerOrder/Menu, ghi nhận số món 'Tất cả'.\n2. Bấm lọc danh mục categoryId=1.\n3. Đọc lại số món hiển thị.",
+    "ExpectedResult": "Số món sau khi lọc ít hơn số món 'Tất cả'."
+  },
+  {
+    "Id": "TC26",
+    "MethodName": "TC26_ThucDon_TimKiemTheoTuKhoa",
+    "UseCase": "UC04 - Xem Thực đơn & Tìm kiếm",
+    "TestType": "Positive",
+    "Section": "Thực đơn & Tìm kiếm",
+    "TestName": "TC26_ThucDon_TimKiemTheoTuKhoa",
+    "Precondition": "Đang ở trang thực đơn.",
+    "Steps": "1. Mở /CustomerOrder/Menu.\n2. Nhập từ khóa 'cà phê' vào ô tìm kiếm rồi Enter.",
+    "ExpectedResult": "Có ít nhất một món và không nhiều hơn tổng số món."
+  },
+  {
+    "Id": "TC27",
+    "MethodName": "TC27_DangXuat_SauKhiDangNhap",
+    "UseCase": "UC03 - Đăng nhập hệ thống",
+    "TestType": "Positive",
+    "Section": "Đăng nhập hệ thống",
+    "TestName": "TC27_DangXuat_SauKhiDangNhap",
+    "Precondition": "Có tài khoản khách hàng hợp lệ.",
+    "Steps": "1. Đăng nhập bằng tài khoản khách hàng.\n2. Mở menu người dùng, bấm 'Đăng xuất'.",
+    "ExpectedResult": "Menu tài khoản (#userMenuDropdown) biến mất."
+  },
+  {
+    "Id": "TC28",
+    "MethodName": "TC28_TroLy_MonGoiYCoThatTrongSqlServer",
+    "UseCase": "UC07 - Trợ lý gợi ý món (Chatbox AI)",
+    "TestType": "Positive",
+    "Section": "Trợ lý gợi ý món (Chatbox AI)",
+    "TestName": "TC28_TroLy_MonGoiYCoThatTrongSqlServer",
+    "Precondition": "Đang ở trang Thực đơn /CustomerOrder/Menu; mở Chatbox 'Trợ lý Cafe Nhóm 6'. Đã điền ConnectionString SQL Server (bảng dbo.drinks).",
+    "Steps": "1. Đọc danh sách tên món từ bảng dbo.drinks trong SQL Server.\n2. Mở Chatbox 'Hỗ trợ & Tư vấn' và bấm nút nhanh 'Xem menu nổi bật'.\n3. Đối chiếu tên từng thẻ món (.cafe-chat-card-name) với danh sách trong dbo.drinks.",
+    "ExpectedResult": "Mọi món chatbox gợi ý đều tồn tại trong bảng dbo.drinks của SQL Server."
   }
 ]

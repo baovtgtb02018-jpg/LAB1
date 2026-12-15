@@ -1,3 +1,4 @@
+using System;
 using CafePolyAutomationTest.Core;
 using CafePolyAutomationTest.Pages;
 using NUnit.Framework;
@@ -7,6 +8,8 @@ namespace CafePolyAutomationTest.Tests
     [TestFixture]
     public class DatBanTests : BaseTest
     {
+        protected override bool NavigateToHomeOnSetup => false;
+
         [Test]
         [Property("UseCase", "UC06 - Đặt bàn trước")]
         [Property("TestType", "Negative")]
@@ -40,6 +43,48 @@ namespace CafePolyAutomationTest.Tests
                 Assert.That(dbTableCount, Is.GreaterThanOrEqualTo(0));
                 Assert.Pass("Hiện chưa có bàn khả dụng trong danh sách để kiểm tra sức chứa.");
             }
+        }
+
+        [Test]
+        [Property("UseCase", "UC06 - Đặt bàn trước")]
+        [Property("TestType", "Positive")]
+        [Description("Điền đủ họ tên, SĐT, giờ đến hợp lệ (giờ VN), chọn bàn trống, số khách, ghi chú rồi gửi; chuyển sang trang kết quả hoặc hiện thông báo thành công.")]
+        public void TC24_DatBan_DienDayDuFormVaGui()
+        {
+            var reservationPage = new ReservationPage(Driver, Wait, Config.BaseUrl);
+            reservationPage.Open();
+            if (!reservationPage.HasAvailableTable())
+            {
+                Assert.Ignore("Chưa có bàn khả dụng.");
+            }
+
+            // Luôn dùng giờ Việt Nam (UTC+7) và chọn ngày/bàn tránh trùng đơn đặt cũ
+            var vnNow = DateTime.UtcNow.AddHours(7);
+            var seed = (int)(DateTimeOffset.UtcNow.ToUnixTimeSeconds() % 180);
+            var totalOptions = reservationPage.GetTableOptionCount();
+            var booked = false;
+            var lastError = string.Empty;
+
+            for (int attempt = 0; attempt < 4; attempt++)
+            {
+                var tableIndex = 1 + (attempt % (totalOptions - 1));
+                var arrival = vnNow.Date.AddDays(10 + seed + (attempt * 5)).AddHours(10).AddMinutes(seed % 40);
+
+                reservationPage.BookTable("Nguyen Van A", "0901234567", arrival, 2, tableIndex, "Test tự động");
+                reservationPage.WaitForSubmitOutcome();
+
+                if (reservationPage.IsSuccessDisplayed())
+                {
+                    booked = true;
+                    break;
+                }
+
+                lastError = reservationPage.GetErrorAlertText();
+            }
+
+            var url = reservationPage.CurrentUrl;
+            TestContext.WriteLine($"ACTUAL: Đã gửi form đặt bàn (ThànhCông={booked}, URL='{url}', Lỗi='{lastError}').");
+            Assert.That(booked, Is.True, $"Đặt bàn không thành công: {lastError}");
         }
     }
 }

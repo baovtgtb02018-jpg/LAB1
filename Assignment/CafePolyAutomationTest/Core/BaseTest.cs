@@ -15,6 +15,8 @@ namespace CafePolyAutomationTest.Core
         protected TestConfig Config { get; private set; } = null!;
         protected UsersData Users { get; private set; } = null!;
 
+        protected virtual bool NavigateToHomeOnSetup => true;
+
         [SetUp]
         public virtual void Setup()
         {
@@ -29,7 +31,22 @@ namespace CafePolyAutomationTest.Core
 
             Wait = new WebDriverWait(Driver, TimeSpan.FromSeconds(Config.ExplicitWaitSeconds));
 
-            Driver.Navigate().GoToUrl(Config.BaseUrl);
+            if (NavigateToHomeOnSetup)
+            {
+                for (int attempt = 1; attempt <= 3; attempt++)
+                {
+                    Driver.Navigate().GoToUrl(Config.BaseUrl);
+                    if (!string.IsNullOrWhiteSpace(Driver.Title) && Driver.PageSource.Length > 300)
+                    {
+                        break;
+                    }
+
+                    if (attempt < 3)
+                    {
+                        System.Threading.Thread.Sleep(2500);
+                    }
+                }
+            }
         }
 
         [TearDown]

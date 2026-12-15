@@ -20,7 +20,7 @@ namespace CafePolyAutomationTest.Tests
 
             var actual = (url.Contains("cafepoly.runasp.net") && title.Contains("Cafe Nhóm 6"))
                 ? $"Mở trang chủ thành công (URL: '{url}', tiêu đề: '{title}', DB: '{dbName}')."
-                : $"URL là '{url}', nhưng tiêu đề trang thực tế là '{title}' (không chứa 'Cafe Nhóm 6').";
+                : $"URL là '{url}', tiêu đề trang thực tế là '{title}' (không chứa 'Cafe Nhóm 6').";
             TestContext.WriteLine($"ACTUAL: {actual}");
 
             Assert.That(url, Does.Contain("cafepoly.runasp.net"));

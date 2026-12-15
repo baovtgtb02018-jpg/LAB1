@@ -12,6 +12,7 @@ namespace CafePolyAutomationTest.Core
         {
             IWebDriver driver;
             var browser = (config.Browser ?? "chrome").Trim().ToLowerInvariant();
+            var commandTimeout = TimeSpan.FromSeconds(Math.Max(120, config.PageLoadTimeoutSeconds + 30));
 
             switch (browser)
             {
@@ -24,7 +25,7 @@ namespace CafePolyAutomationTest.Core
                         edgeOptions.AddArgument("--no-sandbox");
                         edgeOptions.AddArgument("--disable-dev-shm-usage");
                     }
-                    driver = new EdgeDriver(edgeOptions);
+                    driver = new EdgeDriver(EdgeDriverService.CreateDefaultService(), edgeOptions, commandTimeout);
                     break;
 
                 case "chrome":
@@ -37,7 +38,7 @@ namespace CafePolyAutomationTest.Core
                         chromeOptions.AddArgument("--no-sandbox");
                         chromeOptions.AddArgument("--disable-dev-shm-usage");
                     }
-                    driver = new ChromeDriver(chromeOptions);
+                    driver = new ChromeDriver(ChromeDriverService.CreateDefaultService(), chromeOptions, commandTimeout);
                     break;
             }
 

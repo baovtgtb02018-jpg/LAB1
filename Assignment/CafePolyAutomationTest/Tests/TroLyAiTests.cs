@@ -1,3 +1,6 @@
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using CafePolyAutomationTest.Core;
 using CafePolyAutomationTest.Pages;
 using NUnit.Framework;
@@ -5,114 +8,151 @@ using NUnit.Framework;
 namespace CafePolyAutomationTest.Tests
 {
     /// <summary>
-    /// Test trợ lý gợi ý món (UC07). Kế thừa Core.BaseTest của nhóm:
-    /// tự mở trình duyệt, tự chụp ảnh PNG, tự ghi UseCase/TestType vào báo cáo.
-    /// Chưa điền locator trong AssistantPage thì các test cần nó ở trạng thái Ignored.
+    /// Test Chatbox Trợ lý AI "Trợ lý Cafe Nhóm 6" (UC07) trên trang /CustomerOrder/Menu.
     /// </summary>
     [TestFixture]
     public class TroLyAiTests : BaseTest
     {
-        private const string UC = "UC07 - Trợ lý gợi ý món";
+        protected override bool NavigateToHomeOnSetup => false;
+        private const string UC = "UC07 - Trợ lý gợi ý món (Chatbox AI)";
 
-        private AssistantPage OpenAssistant()
+        private AssistantPage OpenChatbox()
         {
             var page = new AssistantPage(Driver, Wait, Config.BaseUrl);
             page.Open();
             return page;
         }
 
-        private static void RequireLocator(AssistantPage page)
-        {
-            if (!page.IsSuggestionLocatorConfigured)
-                Assert.Ignore("Chưa điền SuggestionItemCss trong Pages/AssistantPage.cs (lấy bằng F12).");
-        }
-
-        private void KiemTraGoiYTheoGu(string chip)
-        {
-            var page = OpenAssistant();
-            RequireLocator(page);
-
-            page.ChooseChip(chip);
-            page.WaitForSuggestions();
-
-            var n = page.CountSuggestions();
-            TestContext.WriteLine($"ACTUAL: Gu='{chip}', SoMonGoiY={n}");
-            Assert.That(n, Is.InRange(2, 3), "Trợ lý phải gợi ý 2-3 món");
-        }
-
         [Test]
         [Property("UseCase", UC)]
         [Property("TestType", "Positive")]
-        [Description("Hiển thị tiêu đề 'Hôm nay bạn cần gì?' và đủ 3 lựa chọn nhanh.")]
+        [Description("Mở chatbox 'Hỗ trợ & Tư vấn', hiển thị tiêu đề 'Trợ lý Cafe Nhóm 6', ô nhập chat và các nút gợi ý nhanh.")]
         public void TC12_TroLy_HienThiTieuDeVaBaLuaChonNhanh()
         {
-            var page = OpenAssistant();
+            var page = OpenChatbox();
 
-            var title = page.IsTitleInPage();
-            var c1 = page.Chip(AssistantPage.ChipTinhTao).Displayed;
-            var c2 = page.Chip(AssistantPage.ChipGiaiNhiet).Displayed;
-            var c3 = page.Chip(AssistantPage.ChipBeoNgay).Displayed;
+            var title = page.GetPanelTitle();
+            var quickButtons = page.GetQuickButtonTexts();
+            var inputVisible = page.IsInputDisplayed();
 
-            TestContext.WriteLine($"ACTUAL: Title={title}, Chip1={c1}, Chip2={c2}, Chip3={c3}");
-            Assert.That(title, Is.True);
-            Assert.That(c1 && c2 && c3, Is.True);
+            TestContext.WriteLine($"ACTUAL: Tiêu đề='{title}', Số nút nhanh={quickButtons.Count} [{string.Join(", ", quickButtons)}], Ô chat={inputVisible}");
+            Assert.That(title, Does.Contain("Trợ lý Cafe Nhóm 6"));
+            Assert.That(inputVisible, Is.True);
+            Assert.That(quickButtons.Count, Is.GreaterThanOrEqualTo(3));
         }
 
         [Test]
         [Property("UseCase", UC)]
         [Property("TestType", "Positive")]
-        [Description("Chọn 'Cần tỉnh táo chạy deadline' thì hiển thị 2-3 món gợi ý.")]
-        public void TC13_TroLy_ChonTinhTaoChayDeadline_GoiY2Den3Mon() =>
-            KiemTraGoiYTheoGu(AssistantPage.ChipTinhTao);
+        [Description("Bấm nút nhanh 'Xem menu nổi bật' trên chatbox thì AI phản hồi và hiển thị danh sách thẻ món gợi ý.")]
+        public void TC13_TroLy_ChonTinhTaoChayDeadline_GoiY2Den3Mon()
+        {
+            var page = OpenChatbox();
+            page.ClickQuickPrompt(AssistantPage.QuickMenuNoiBat);
+
+            var cardCount = page.CountSuggestions();
+            var reply = page.LatestBotReply();
+            TestContext.WriteLine($"ACTUAL: Bấm '{AssistantPage.QuickMenuNoiBat}', số thẻ món={cardCount} [{string.Join(", ", page.SuggestionNames())}]");
+
+            Assert.That(reply, Is.Not.Empty);
+            Assert.That(cardCount, Is.GreaterThanOrEqualTo(2), "Chatbox phải hiển thị tối thiểu 2 thẻ món gợi ý");
+        }
 
         [Test]
         [Property("UseCase", UC)]
         [Property("TestType", "Positive")]
-        [Description("Chọn 'Giải nhiệt thanh mát' thì hiển thị 2-3 món gợi ý.")]
-        public void TC14_TroLy_ChonGiaiNhiet_GoiY2Den3Mon() =>
-            KiemTraGoiYTheoGu(AssistantPage.ChipGiaiNhiet);
+        [Description("Bấm nút nhanh 'Món mát dưới 45k' trên chatbox thì AI phản hồi và hiển thị các thẻ món giải nhiệt phù hợp.")]
+        public void TC14_TroLy_ChonGiaiNhiet_GoiY2Den3Mon()
+        {
+            var page = OpenChatbox();
+            page.ClickQuickPrompt(AssistantPage.QuickMonMatDuoi45k);
+
+            var cardCount = page.CountSuggestions();
+            var reply = page.LatestBotReply();
+            TestContext.WriteLine($"ACTUAL: Bấm '{AssistantPage.QuickMonMatDuoi45k}', số thẻ món={cardCount} [{string.Join(", ", page.SuggestionNames())}]");
+
+            Assert.That(reply, Is.Not.Empty);
+            Assert.That(cardCount, Is.GreaterThanOrEqualTo(2), "Chatbox phải hiển thị tối thiểu 2 thẻ món gợi ý");
+        }
 
         [Test]
         [Property("UseCase", UC)]
         [Property("TestType", "Positive")]
-        [Description("Chọn 'Béo ngậy ít đắng' thì hiển thị 2-3 món gợi ý.")]
-        public void TC15_TroLy_ChonBeoNgayItDang_GoiY2Den3Mon() =>
-            KiemTraGoiYTheoGu(AssistantPage.ChipBeoNgay);
+        [Description("Nhập câu hỏi 'Tư vấn giúp mình món béo ngậy ít đắng' vào ô chatbox và gửi thì AI trả về món phù hợp.")]
+        public void TC15_TroLy_ChonBeoNgayItDang_GoiY2Den3Mon()
+        {
+            var page = OpenChatbox();
+            page.SendCustomMessage("Tư vấn giúp mình món béo ngậy ít đắng");
+
+            var cardCount = page.CountSuggestions();
+            var reply = page.LatestBotReply();
+            TestContext.WriteLine($"ACTUAL: Gửi câu hỏi béo ngậy ít đắng, số thẻ món={cardCount} [{string.Join(", ", page.SuggestionNames())}]");
+
+            Assert.That(reply, Is.Not.Empty);
+            Assert.That(cardCount, Is.GreaterThanOrEqualTo(2), "Chatbox phải hiển thị tối thiểu 2 thẻ món gợi ý");
+        }
 
         [Test]
         [Property("UseCase", UC)]
         [Property("TestType", "Positive")]
-        [Description("Chọn một gu rồi đổi sang gu khác thì danh sách gợi ý thay đổi.")]
+        [Description("Hỏi hai chủ đề khác nhau liên tiếp trong chatbox thì phản hồi mới khác với phản hồi trước đó.")]
         public void TC16_TroLy_DoiGu_DanhSachGoiYThayDoi()
         {
-            var page = OpenAssistant();
-            RequireLocator(page);
+            var page = OpenChatbox();
 
-            page.ChooseChip(AssistantPage.ChipTinhTao);
-            page.WaitForSuggestions();
+            page.ClickQuickPrompt(AssistantPage.QuickMenuNoiBat);
             var truoc = page.SuggestionSnapshot();
+            var countTruoc = page.CountBotMessages();
 
-            page.ChooseChip(AssistantPage.ChipGiaiNhiet);
-            page.WaitForSuggestionsChangedFrom(truoc);
-            var sau = page.SuggestionSnapshot();
+            page.ClickQuickPrompt(AssistantPage.QuickDiaChiMoCua);
+            var sau = page.LatestBotReply();
+            var countSau = page.CountBotMessages();
 
             TestContext.WriteLine($"ACTUAL: Truoc='{truoc}' | Sau='{sau}'");
+            Assert.That(countSau, Is.GreaterThan(countTruoc));
+            Assert.That(sau, Is.Not.Empty);
             Assert.That(sau, Is.Not.EqualTo(truoc));
-            Assert.That(page.CountSuggestions(), Is.InRange(2, 3));
         }
 
         [Test]
         [Property("UseCase", UC)]
         [Property("TestType", "Negative")]
-        [Description("Chưa chọn gu nào thì không hiển thị món gợi ý.")]
+        [Description("Mới mở chatbox chưa gửi câu hỏi hoặc bấm nút nhanh nào thì chỉ có lời chào và chưa hiển thị thẻ món gợi ý.")]
         public void TC17_TroLy_ChuaChonGu_KhongHienThiMonGoiY()
         {
-            var page = OpenAssistant();
-            RequireLocator(page);
+            var page = OpenChatbox();
 
-            var n = page.CountSuggestions();
-            TestContext.WriteLine($"ACTUAL: SoMonGoiY={n}");
-            Assert.That(n, Is.EqualTo(0), "Chưa chọn gu thì không được hiện món gợi ý");
+            var cardCount = page.CountSuggestions();
+            var userMsgCount = page.CountUserMessages();
+            var botMsgCount = page.CountBotMessages();
+            TestContext.WriteLine($"ACTUAL: SoTheMon={cardCount}, TinNhanKhach={userMsgCount}, LoiChaoBot={botMsgCount}");
+
+            Assert.That(userMsgCount, Is.EqualTo(0));
+            Assert.That(botMsgCount, Is.EqualTo(1));
+            Assert.That(cardCount, Is.EqualTo(0), "Chưa hỏi hoặc chọn gu thì không được hiện thẻ món gợi ý");
+        }
+
+        [Test]
+        [Property("UseCase", UC)]
+        [Property("TestType", "Positive")]
+        [Description("Mọi món chatbox AI gợi ý đều có thật trong bảng dbo.drinks của SQL Server (AI không bịa món).")]
+        public void TC28_TroLy_MonGoiYCoThatTrongSqlServer()
+        {
+            if (!DatabaseHelper.IsConfigured(Config))
+                Assert.Ignore("Chưa điền ConnectionString SQL Server (.runsettings hoặc biến môi trường CAFE_CONNECTION_STRING).");
+
+            List<string> dbNames = DatabaseHelper.GetMenuNames(Config);
+
+            var page = OpenChatbox();
+            page.ClickQuickPrompt(AssistantPage.QuickMenuNoiBat);
+            var suggested = page.SuggestionNames();
+            var missing = suggested
+                .Where(n => !dbNames.Any(db => string.Equals(db, n, StringComparison.OrdinalIgnoreCase)))
+                .ToList();
+
+            TestContext.WriteLine($"ACTUAL: DB có {dbNames.Count} món; gợi ý=[{string.Join(", ", suggested)}]; không có trong DB=[{string.Join(", ", missing)}]");
+            Assert.That(suggested, Is.Not.Empty);
+            Assert.That(missing, Is.Empty, "Có món gợi ý không tồn tại trong SQL Server");
         }
     }
 }

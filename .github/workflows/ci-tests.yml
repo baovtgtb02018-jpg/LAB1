@@ -27,27 +27,27 @@ jobs:
         uses: browser-actions/setup-chrome@v1
 
       - name: Restore & Build
-        run: dotnet build CafePolyAutomationTest/CafePolyAutomationTest.csproj --configuration Release
+        run: dotnet build Assignment/CafePolyAutomationTest/CafePolyAutomationTest.csproj --configuration Release
 
       - name: Run NUnit Selenium Tests (Headless)
         run: |
-          dotnet test CafePolyAutomationTest/CafePolyAutomationTest.csproj \
+          dotnet test Assignment/CafePolyAutomationTest/CafePolyAutomationTest.csproj \
             --no-build \
             --configuration Release \
             --filter 'FullyQualifiedName!~TC23' \
             --logger "trx;LogFileName=LatestTestReport.trx" \
-            --results-directory CafePolyAutomationTest/TestResults \
+            --results-directory Assignment/CafePolyAutomationTest/TestResults \
             -- TestRunParameters.Parameter\(name=\"Headless\",value=\"true\"\)
 
       - name: Generate Test Reports (HTML, PDF, Excel, Log)
         if: always()
         shell: pwsh
-        run: ./Export-TestReportExcel.ps1
+        run: ./Code/Export-TestReportExcel.ps1
 
       - name: Upload TestResults & Screenshots Artifacts
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: cafepoly-test-results
-          path: CafePolyAutomationTest/TestResults/
+          path: Assignment/CafePolyAutomationTest/TestResults/
           retention-days: 14

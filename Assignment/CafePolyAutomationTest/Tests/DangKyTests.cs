@@ -14,6 +14,7 @@ namespace CafePolyAutomationTest.Tests
     [TestFixture]
     public class DangKyTests : BaseTest
     {
+        protected override bool NavigateToHomeOnSetup => false;
         private const string RegisterPath = "/Account/Register";
 
         // Đã đăng ký thành công khi rời khỏi trang đăng ký; Negative thì phải còn ở lại trang này.

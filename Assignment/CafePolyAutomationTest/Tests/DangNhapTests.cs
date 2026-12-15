@@ -7,6 +7,7 @@ namespace CafePolyAutomationTest.Tests
     [TestFixture]
     public class DangNhapTests : BaseTest
     {
+        protected override bool NavigateToHomeOnSetup => false;
         [Test]
         [Property("UseCase", "UC03 - Đăng nhập hệ thống")]
         [Property("TestType", "Negative")]
@@ -66,6 +67,27 @@ namespace CafePolyAutomationTest.Tests
 
             Assert.That(adminMenuVisible, Is.True);
             Assert.That(existsInDb, Is.True);
+        }
+
+        [Test]
+        [Property("UseCase", "UC03 - Đăng nhập hệ thống")]
+        [Property("TestType", "Positive")]
+        [Description("Đăng nhập bằng tài khoản khách hàng rồi đăng xuất; menu tài khoản (#userMenuDropdown) biến mất.")]
+        public void TC27_DangXuat_SauKhiDangNhap()
+        {
+            var loginPage = new LoginPage(Driver, Wait, Config.BaseUrl);
+            loginPage.Open();
+            loginPage.Login(Users.Customer.Email, Users.Customer.Password);
+            Assert.That(loginPage.IsCustomerMenuDisplayed(), Is.True);
+
+            loginPage.Logout();
+
+            var loggedOut = loginPage.IsLoggedOut();
+            var actual = loggedOut
+                ? $"Đã đăng xuất thành công, menu tài khoản biến mất (URL: '{loginPage.CurrentUrl}')."
+                : $"Đăng xuất chưa thành công, menu tài khoản vẫn hiển thị (URL: '{loginPage.CurrentUrl}').";
+            TestContext.WriteLine($"ACTUAL: {actual}");
+            Assert.That(loggedOut, Is.True);
         }
     }
 }
