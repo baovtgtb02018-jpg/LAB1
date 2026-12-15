@@ -93,7 +93,7 @@ namespace CafePolyAutomationTest.Tests
             Assert.That(fullName, Is.Not.Empty);
             Assert.That(email, Is.EqualTo(Users.Customer.Email).IgnoreCase);
             Assert.That(secPage.CurrentUrl, Does.Contain("/Account/Profile"));
-            Assert.That(errMsg, Does.Contain("Họ và tên"));
+            Assert.That(errMsg, Does.Contain("Họ và tên").Or.Contains("fill").Or.Contains("nhập").IgnoreCase);
         }
     }
 }

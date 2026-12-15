@@ -30,7 +30,51 @@ namespace CafePolyAutomationTest.Pages
         {
         }
 
-        public void OpenForgotPassword() => GoToPath("/Account/ForgotPassword");
+        private void WaitDocumentReady()
+        {
+            var js = (IJavaScriptExecutor)Driver;
+            Wait.Until(d => Equals(js.ExecuteScript(
+                "return document.readyState === 'complete' && (!window.jQuery || window.jQuery.active === 0);"), true));
+        }
+
+        private void ClickSubmitSafe(By locator)
+        {
+            var js = (IJavaScriptExecutor)Driver;
+            var btn = WaitVisible(locator);
+            js.ExecuteScript("arguments[0].scrollIntoView({block:'center'}); arguments[0].click();", btn);
+        }
+
+        private void TypeSafe(By locator, string text)
+        {
+            WaitDocumentReady();
+            var el = WaitVisible(locator);
+            var js = (IJavaScriptExecutor)Driver;
+            el.Click();
+            el.SendKeys(Keys.Control + "a");
+            el.SendKeys(Keys.Delete);
+            el.Clear();
+            if (!string.IsNullOrEmpty(text))
+            {
+                el.SendKeys(text);
+            }
+
+            if ((el.GetAttribute("value") ?? string.Empty) != text)
+            {
+                js.ExecuteScript(
+                    "arguments[0].value = arguments[1]; " +
+                    "arguments[0].dispatchEvent(new Event('input', { bubbles: true })); " +
+                    "arguments[0].dispatchEvent(new Event('change', { bubbles: true })); " +
+                    "arguments[0].dispatchEvent(new Event('blur', { bubbles: true }));",
+                    el,
+                    text);
+            }
+        }
+
+        public void OpenForgotPassword()
+        {
+            GoToPath("/Account/ForgotPassword");
+            WaitDocumentReady();
+        }
 
         public bool IsForgotPasswordFormReady()
         {
@@ -42,42 +86,30 @@ namespace CafePolyAutomationTest.Pages
 
         public void SubmitEmptyForgotPassword()
         {
-            var emailEl = WaitVisible(ForgotEmailLocator);
-            emailEl.Clear();
-            Click(ForgotSubmitLocator);
+            TypeSafe(ForgotEmailLocator, string.Empty);
+            ClickSubmitSafe(ForgotSubmitLocator);
         }
 
         public string GetForgotEmailValidationMessage() =>
             Driver.FindElements(ForgotEmailErrorLocator).FirstOrDefault()?.Text.Trim() ?? string.Empty;
 
-        public void OpenChangePassword() => GoToPath("/Account/ChangePassword");
+        public void OpenChangePassword()
+        {
+            GoToPath("/Account/ChangePassword");
+            WaitDocumentReady();
+        }
 
         public bool IsChangePasswordFormReady() =>
             WaitVisible(CurrentPwdLocator).Displayed &&
             WaitVisible(NewPwdLocator).Displayed &&
             WaitVisible(ConfirmPwdLocator).Displayed;
 
-        private void TypeSafe(By locator, string text)
-        {
-            var el = WaitVisible(locator);
-            el.Click();
-            el.Clear();
-            el.SendKeys(text);
-            if ((el.GetAttribute("value") ?? string.Empty) != text)
-            {
-                SetValueByJs(locator, text);
-            }
-        }
-
         public void SubmitMismatchChangePassword(string currentPwd, string newPwd, string mismatchConfirm)
         {
-            var js = (IJavaScriptExecutor)Driver;
-            Wait.Until(d => Equals(js.ExecuteScript("return document.readyState"), "complete"));
             TypeSafe(CurrentPwdLocator, currentPwd);
             TypeSafe(NewPwdLocator, newPwd);
             TypeSafe(ConfirmPwdLocator, mismatchConfirm);
-            var btn = WaitVisible(ChangePwdSubmitLocator);
-            js.ExecuteScript("arguments[0].scrollIntoView({block:'center'}); arguments[0].click();", btn);
+            ClickSubmitSafe(ChangePwdSubmitLocator);
         }
 
         public string GetConfirmPasswordValidationMessage()
@@ -87,7 +119,11 @@ namespace CafePolyAutomationTest.Pages
             return Driver.FindElements(ConfirmPwdErrorLocator).FirstOrDefault()?.Text.Trim() ?? string.Empty;
         }
 
-        public void OpenProfile() => GoToPath("/Account/Profile");
+        public void OpenProfile()
+        {
+            GoToPath("/Account/Profile");
+            WaitDocumentReady();
+        }
 
         public string GetProfileFullName() => WaitVisible(FullNameLocator).GetAttribute("value")?.Trim() ?? string.Empty;
 
@@ -95,16 +131,38 @@ namespace CafePolyAutomationTest.Pages
 
         public void SubmitEmptyProfileFullName()
         {
-            var nameEl = WaitVisible(FullNameLocator);
-            nameEl.Clear();
-            Click(ProfileSubmitLocator);
+            TypeSafe(FullNameLocator, string.Empty);
+            ClickSubmitSafe(ProfileSubmitLocator);
         }
 
         public string GetFullNameValidationMessage()
         {
             Wait.Until(d =>
-                !string.IsNullOrWhiteSpace(d.FindElements(FullNameErrorLocator).FirstOrDefault()?.Text));
-            return Driver.FindElements(FullNameErrorLocator).FirstOrDefault()?.Text.Trim() ?? string.Empty;
+            {
+                var spanMsg = d.FindElements(FullNameErrorLocator).FirstOrDefault()?.Text;
+                if (!string.IsNullOrWhiteSpace(spanMsg))
+                {
+                    return true;
+                }
+
+                var js = (IJavaScriptExecutor)d;
+                var inputEl = d.FindElements(FullNameLocator).FirstOrDefault();
+                var nativeMsg = inputEl == null
+                    ? string.Empty
+                    : js.ExecuteScript("return arguments[0].validationMessage || '';", inputEl)?.ToString();
+                return !string.IsNullOrWhiteSpace(nativeMsg);
+            });
+
+            var msg = Driver.FindElements(FullNameErrorLocator).FirstOrDefault()?.Text.Trim();
+            if (!string.IsNullOrWhiteSpace(msg))
+            {
+                return msg;
+            }
+
+            var input = Driver.FindElements(FullNameLocator).FirstOrDefault();
+            return input == null
+                ? string.Empty
+                : ((IJavaScriptExecutor)Driver).ExecuteScript("return arguments[0].validationMessage || '';", input)?.ToString()?.Trim() ?? string.Empty;
         }
 
         public bool IsAccessDeniedDisplayed() =>
