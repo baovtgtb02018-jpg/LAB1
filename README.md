@@ -237,7 +237,7 @@ namespace SauceDemoTests
 
 #  Framework Kiểm Thử Tự Động - SauceDemo (FPT Polytechnic)
 
-[![CI Tests](https://github.com/baovqgtb02018-jpg/LAB1/actions/workflows/tests.yml/badge.svg)](https://github.com/baovqgtb02018-jpg/LAB1/actions)
+[![CI Tests](https://github.com/baovtgtb02018-jpg/LAB1/actions/workflows/tests.yml/badge.svg)](https://github.com/baovtgtb02018-jpg/LAB1/actions)
 
 Dự án kiểm thử tự động UI với Selenium WebDriver, viết bằng C# .NET và NUnit. 
 Đây là bài tập lớn (Assignment) môn Kiểm thử nâng cao cùng AI - Yêu cầu áp dụng Page Object Model (POM), Data-Driven Testing (JSON) và tích hợp CI/CD qua GitHub Actions.
