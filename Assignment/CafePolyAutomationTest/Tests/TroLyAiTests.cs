@@ -14,7 +14,7 @@ namespace CafePolyAutomationTest.Tests
     public class TroLyAiTests : BaseTest
     {
         protected override bool NavigateToHomeOnSetup => false;
-        private const string UC = "UC07 - Trợ lý gợi ý món (Chatbox AI)";
+        private const string UC = "UC25 - ChatBot CSKH & Tư vấn Google Gemini";
 
         private AssistantPage OpenChatbox()
         {
@@ -153,6 +153,23 @@ namespace CafePolyAutomationTest.Tests
             TestContext.WriteLine($"ACTUAL: DB có {dbNames.Count} món; gợi ý=[{string.Join(", ", suggested)}]; không có trong DB=[{string.Join(", ", missing)}]");
             Assert.That(suggested, Is.Not.Empty);
             Assert.That(missing, Is.Empty, "Có món gợi ý không tồn tại trong SQL Server");
+        }
+
+        [Test]
+        [Property("UseCase", UC)]
+        [Property("TestType", "Negative")]
+        [Description("Hỏi câu hỏi ngoài lề không thuộc phạm vi quán cafe: ChatBot AI phản hồi lịch sự và không gợi ý thẻ món.")]
+        public void TC53_UC25_ChatBot_CauHoiNgoaiLe_TuChoiLichSuVaKhongGoiYMon()
+        {
+            var page = OpenChatbox();
+            page.SendCustomMessage("Giải phương trình bậc 2 giúp tôi");
+
+            var cardCount = page.CountSuggestions();
+            var reply = page.LatestBotReply();
+
+            TestContext.WriteLine($"ACTUAL: SoTheMon={cardCount}; Reply='{reply}'");
+            Assert.That(cardCount, Is.EqualTo(0));
+            Assert.That(reply, Does.Contain("Cafe Nhóm 6").Or.Contain("đồ uống").Or.Contain("đơn hàng"));
         }
     }
 }

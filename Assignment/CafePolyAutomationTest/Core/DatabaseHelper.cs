@@ -103,6 +103,24 @@ namespace CafePolyAutomationTest.Core
             return Convert.ToInt32(cmd.ExecuteScalar());
         }
 
+        private static readonly HashSet<string> AllowedTables = new(StringComparer.OrdinalIgnoreCase)
+        {
+            "categories", "drinks", "dining_tables", "reservations", "users",
+            "customers", "bills", "ingredients", "recipes", "suppliers",
+            "equipments", "promotions", "reviews", "shifts", "payrolls"
+        };
+
+        /// <summary>Đếm số bản ghi từ bảng hợp lệ trong danh sách cho phép để đối chiếu dữ liệu UI.</summary>
+        public static int GetRowCount(TestConfig config, string tableName)
+        {
+            if (!AllowedTables.Contains(tableName))
+                throw new ArgumentException($"Bảng '{tableName}' không nằm trong danh sách cho phép.", nameof(tableName));
+
+            using var conn = OpenConnection(config);
+            using var cmd = new SqlCommand($"SELECT COUNT(*) FROM dbo.[{tableName}]", conn) { CommandTimeout = 10 };
+            return Convert.ToInt32(cmd.ExecuteScalar());
+        }
+
         /// <summary>Ghi trạng thái kết nối DB vào TestContext trong Setup mà không làm crash UI test nếu mạng chặn SQL.</summary>
         public static void LogDatabaseStatus(TestConfig config, string? userEmail)
         {

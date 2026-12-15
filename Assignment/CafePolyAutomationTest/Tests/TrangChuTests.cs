@@ -8,7 +8,7 @@ namespace CafePolyAutomationTest.Tests
     public class TrangChuTests : BaseTest
     {
         [Test]
-        [Property("UseCase", "UC01 - Xem Trang chủ")]
+        [Property("UseCase", "UC05 - Tạo phiếu POS / Đặt món online")]
         [Property("TestType", "Positive")]
         [Description("Mở trang chủ thành công, URL chứa 'cafepoly.runasp.net' và tiêu đề trang chứa 'Cafe Nhóm 6'.")]
         public void TC01_MoTrangChu_ThanhCong()
@@ -29,7 +29,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC01 - Xem Trang chủ")]
+        [Property("UseCase", "UC05 - Tạo phiếu POS / Đặt món online")]
         [Property("TestType", "Positive")]
         [Description("Hiển thị cả hai nút 'Xem thực đơn' và 'Đặt bàn trước'.")]
         public void TC02_TrangChu_HienThiNutKhamPhaThucDonVaDatBan()
@@ -48,7 +48,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC02 - Điều hướng Website")]
+        [Property("UseCase", "UC05 - Tạo phiếu POS / Đặt món online")]
         [Property("TestType", "Positive")]
         [Description("Chuyển sang trang Thực đơn (URL chứa '/CustomerOrder/Menu' và tiêu đề chứa 'Thực Đơn').")]
         public void TC03_DieuHuong_ChuyenSangTrangThucDon()
@@ -65,7 +65,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC02 - Điều hướng Website")]
+        [Property("UseCase", "UC09 - Quản lý đặt bàn trước")]
         [Property("TestType", "Positive")]
         [Description("Chuyển sang trang Đặt bàn (URL chứa '/Reservation/Book' và tiêu đề chứa 'Đặt bàn trước').")]
         public void TC04_DieuHuong_ChuyenSangTrangDatBan()

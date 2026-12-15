@@ -11,7 +11,7 @@ namespace CafePolyAutomationTest.Tests
         protected override bool NavigateToHomeOnSetup => false;
 
         [Test]
-        [Property("UseCase", "UC04 - Xem Thực đơn & Tìm kiếm")]
+        [Property("UseCase", "UC05 - Tạo phiếu POS / Đặt món online")]
         [Property("TestType", "Positive")]
         [Description("Trang Thực đơn hiển thị dòng trạng thái 'Hiển thị ... món' và ô tìm kiếm món.")]
         public void TC08_ThucDon_HienThiDanhSachMonVaBoLoc()
@@ -35,7 +35,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC02 - Điều hướng Website")]
+        [Property("UseCase", "UC05 - Tạo phiếu POS / Đặt món online")]
         [Property("TestType", "Positive")]
         [Description("Chuyển sang trang Địa chỉ quán (URL chứa '/Home/Location') và hiển thị địa chỉ '137 Nguyễn Thị Thập'.")]
         public void TC09_DieuHuong_XemDiaChiQuanVaBanDo()
@@ -57,7 +57,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC05 - Giỏ hàng & Kiểm soát truy cập")]
+        [Property("UseCase", "UC05 - Tạo phiếu POS / Đặt món online")]
         [Property("TestType", "Negative")]
         [Description("Khi chưa đăng nhập, nhấn giỏ hàng sẽ chuyển hướng về trang Đăng nhập hoặc hiển thị hộp thoại Đăng nhập.")]
         public void TC10_GioHang_ChuaDangNhap_ChuyenHuongVeTrangLogin()
@@ -76,7 +76,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC04 - Xem Thực đơn & Tìm kiếm")]
+        [Property("UseCase", "UC05 - Tạo phiếu POS / Đặt món online")]
         [Property("TestType", "Positive")]
         [Description("Lọc theo danh mục (categoryId=1) thì số món hiển thị ít hơn tổng số món 'Tất cả'.")]
         public void TC25_ThucDon_LocTheoDanhMuc()
@@ -96,7 +96,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC04 - Xem Thực đơn & Tìm kiếm")]
+        [Property("UseCase", "UC05 - Tạo phiếu POS / Đặt món online")]
         [Property("TestType", "Positive")]
         [Description("Tìm kiếm từ khóa 'cà phê' trả về ít nhất một món và không nhiều hơn tổng số món.")]
         public void TC26_ThucDon_TimKiemTheoTuKhoa()

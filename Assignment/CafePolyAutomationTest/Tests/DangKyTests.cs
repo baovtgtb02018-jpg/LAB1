@@ -29,7 +29,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC08 - Đăng ký tài khoản")]
+        [Property("UseCase", "UC01 - Đăng nhập / Đăng ký")]
         [Property("TestType", "Positive")]
         [Description("Trang đăng ký mở được, có tiêu đề 'Đăng Ký Thành Viên' và nút 'Hoàn Tất Đăng Ký'.")]
         public void TC18_DangKy_MoTrangDangKy_HienThiFormDayDu()
@@ -46,7 +46,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC08 - Đăng ký tài khoản")]
+        [Property("UseCase", "UC01 - Đăng nhập / Đăng ký")]
         [Property("TestType", "Negative")]
         [Description("Để trống toàn bộ form rồi bấm đăng ký: không đăng ký được, vẫn ở trang đăng ký.")]
         public void TC19_DangKy_BoTrongTatCaTruong_KhongDangKyDuoc()
@@ -62,7 +62,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC08 - Đăng ký tài khoản")]
+        [Property("UseCase", "UC01 - Đăng nhập / Đăng ký")]
         [Property("TestType", "Negative")]
         [Description("Mật khẩu xác nhận không khớp mật khẩu: không đăng ký được.")]
         public void TC20_DangKy_XacNhanMatKhauKhongKhop_KhongDangKyDuoc()
@@ -79,7 +79,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC08 - Đăng ký tài khoản")]
+        [Property("UseCase", "UC01 - Đăng nhập / Đăng ký")]
         [Property("TestType", "Negative")]
         [Description("Email sai định dạng (thiếu @): không đăng ký được.")]
         public void TC21_DangKy_EmailSaiDinhDang_KhongDangKyDuoc()
@@ -95,7 +95,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC08 - Đăng ký tài khoản")]
+        [Property("UseCase", "UC01 - Đăng nhập / Đăng ký")]
         [Property("TestType", "Negative")]
         [Description("Đăng ký bằng email đã tồn tại (tài khoản khách hàng có sẵn): không đăng ký được.")]
         public void TC22_DangKy_EmailDaTonTai_KhongDangKyDuoc()
@@ -112,7 +112,7 @@ namespace CafePolyAutomationTest.Tests
 
         [Test]
         [Explicit("Tạo tài khoản thật trên web. Chỉ chạy khi cần (demo): bỏ dòng [Explicit] hoặc chọn chạy riêng test này.")]
-        [Property("UseCase", "UC08 - Đăng ký tài khoản")]
+        [Property("UseCase", "UC01 - Đăng nhập / Đăng ký")]
         [Property("TestType", "Positive")]
         [Description("Đăng ký thành công với email mới (tạo theo thời gian): rời khỏi trang đăng ký.")]
         public void TC23_DangKy_ThongTinHopLe_DangKyThanhCong()

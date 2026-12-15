@@ -11,7 +11,7 @@ namespace CafePolyAutomationTest.Tests
         protected override bool NavigateToHomeOnSetup => false;
 
         [Test]
-        [Property("UseCase", "UC06 - Đặt bàn trước")]
+        [Property("UseCase", "UC09 - Quản lý đặt bàn trước")]
         [Property("TestType", "Negative")]
         [Description("Hiển thị cảnh báo chứa 'vượt quá sức chứa' khi nhập số khách vượt sức chứa bàn (hoặc Pass nếu không có bàn khả dụng).")]
         public void TC11_DatBan_SoKhachVuotSucChuaBan_HienCanhBao()
@@ -46,7 +46,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC06 - Đặt bàn trước")]
+        [Property("UseCase", "UC09 - Quản lý đặt bàn trước")]
         [Property("TestType", "Positive")]
         [Description("Điền đủ họ tên, SĐT, giờ đến hợp lệ (giờ VN), chọn bàn trống, số khách, ghi chú rồi gửi; chuyển sang trang kết quả hoặc hiện thông báo thành công.")]
         public void TC24_DatBan_DienDayDuFormVaGui()

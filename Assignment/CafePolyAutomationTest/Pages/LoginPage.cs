@@ -24,11 +24,15 @@ namespace CafePolyAutomationTest.Pages
 
         public void Login(string email, string password)
         {
-            var emailInput = Wait.Until(d => d.FindElement(EmailInputLocator));
+            var js = (IJavaScriptExecutor)Driver;
+            Wait.Until(d => Equals(js.ExecuteScript("return document.readyState"), "complete"));
+            var emailInput = WaitVisible(EmailInputLocator);
             emailInput.Clear();
             emailInput.SendKeys(email);
-            Driver.FindElement(PasswordInputLocator).SendKeys(password);
-            Driver.FindElement(SubmitBtnLocator).Click();
+            var pwdInput = WaitVisible(PasswordInputLocator);
+            pwdInput.Clear();
+            pwdInput.SendKeys(password);
+            Click(SubmitBtnLocator);
         }
 
         public bool IsErrorMessageDisplayed()

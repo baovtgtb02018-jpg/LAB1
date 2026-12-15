@@ -9,7 +9,7 @@ namespace CafePolyAutomationTest.Tests
     {
         protected override bool NavigateToHomeOnSetup => false;
         [Test]
-        [Property("UseCase", "UC03 - Đăng nhập hệ thống")]
+        [Property("UseCase", "UC01 - Đăng nhập / Đăng ký")]
         [Property("TestType", "Negative")]
         [Description("Đăng nhập thất bại và hiển thị thông báo lỗi trên trang đăng nhập.")]
         public void TC05_DangNhap_SaiMatKhau_HienThiThongBaoLoi()
@@ -28,7 +28,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC03 - Đăng nhập hệ thống")]
+        [Property("UseCase", "UC01 - Đăng nhập / Đăng ký")]
         [Property("TestType", "Positive")]
         [Description("Đăng nhập thành công với tài khoản khách hàng và hiển thị menu tài khoản khách hàng.")]
         public void TC06_DangNhap_ThanhCong_TaiKhoanKhachHang()
@@ -49,7 +49,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC03 - Đăng nhập hệ thống")]
+        [Property("UseCase", "UC01 - Đăng nhập / Đăng ký")]
         [Property("TestType", "Positive")]
         [Description("Đăng nhập thành công với tài khoản quản lý và hiển thị menu quản lý.")]
         public void TC07_DangNhap_ThanhCong_TaiKhoanQuanLy()
@@ -70,7 +70,7 @@ namespace CafePolyAutomationTest.Tests
         }
 
         [Test]
-        [Property("UseCase", "UC03 - Đăng nhập hệ thống")]
+        [Property("UseCase", "UC01 - Đăng nhập / Đăng ký")]
         [Property("TestType", "Positive")]
         [Description("Đăng nhập bằng tài khoản khách hàng rồi đăng xuất; menu tài khoản (#userMenuDropdown) biến mất.")]
         public void TC27_DangXuat_SauKhiDangNhap()
