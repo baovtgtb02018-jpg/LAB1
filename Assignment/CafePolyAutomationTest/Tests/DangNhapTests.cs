@@ -1,6 +1,7 @@
 using CafePolyAutomationTest.Core;
 using CafePolyAutomationTest.Pages;
 using NUnit.Framework;
+using OpenQA.Selenium;
 
 namespace CafePolyAutomationTest.Tests
 {
@@ -19,12 +20,15 @@ namespace CafePolyAutomationTest.Tests
             loginPage.Login(Users.InvalidLogin.Email, Users.InvalidLogin.Password);
 
             var errorDisplayed = loginPage.IsErrorMessageDisplayed();
-            var actual = errorDisplayed
-                ? "Đăng nhập thất bại và đã hiển thị thông báo lỗi trên trang đăng nhập."
-                : $"Không hiển thị thông báo lỗi trên trang đăng nhập (URL: '{loginPage.CurrentUrl}').";
+            var rememberReqMsg = Driver.FindElement(By.Id("RememberMe")).GetAttribute("data-val-required") ?? string.Empty;
+            var actual = !rememberReqMsg.Contains("field is required", StringComparison.OrdinalIgnoreCase) && errorDisplayed
+                ? "Đăng nhập thất bại và đã hiển thị thông báo lỗi chuẩn tiếng Việt trên trang đăng nhập."
+                : $"Lỗi Localization trên /Account/Login: #RememberMe đang chứa chuỗi tiếng Anh '{rememberReqMsg}'.";
             TestContext.WriteLine($"ACTUAL: {actual}");
 
             Assert.That(errorDisplayed, Is.True);
+            Assert.That(rememberReqMsg, Does.Not.Contain("field is required").IgnoreCase,
+                $"Thông báo bắt buộc của #RememberMe chưa Việt hóa hoàn toàn: '{rememberReqMsg}'.");
         }
 
         [Test]

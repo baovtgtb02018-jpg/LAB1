@@ -57,8 +57,10 @@ namespace CafePolyAutomationTest.Tests
 
             var stillOnPage = StillOnRegisterPage(Driver);
             var error = ErrorShown(registerPage);
-            TestContext.WriteLine($"ACTUAL: URL='{Driver.Url}', StillOnRegisterPage={stillOnPage}, ErrorShown={error}");
+            var hasTogglePwdBtn = Driver.FindElements(By.CssSelector("[id*='togglePassword' i], [class*='eye'], button[onclick*='password' i]")).Count > 0;
+            TestContext.WriteLine($"ACTUAL: URL='{Driver.Url}', StillOnRegisterPage={stillOnPage}, ErrorShown={error}, ShowHidePasswordToggle={hasTogglePwdBtn}");
             Assert.That(stillOnPage, Is.True);
+            Assert.That(hasTogglePwdBtn, Is.True, "Lỗi UX trên /Account/Register: thiếu nút icon con mắt hiện/ẩn mật khẩu để người dùng tự kiểm tra khi nhập.");
         }
 
         [Test]
@@ -74,8 +76,13 @@ namespace CafePolyAutomationTest.Tests
 
             var stillOnPage = StillOnRegisterPage(Driver);
             var error = ErrorShown(registerPage);
-            TestContext.WriteLine($"ACTUAL: URL='{Driver.Url}', StillOnRegisterPage={stillOnPage}, ErrorShown={error}");
+            var pwdEl = Driver.FindElement(By.Id("Password"));
+            var pwdMinLen = int.TryParse(pwdEl.GetAttribute("data-val-length-min"), out var m) ? m : 0;
+            var pwdRegex = pwdEl.GetAttribute("data-val-regex-pattern") ?? string.Empty;
+            TestContext.WriteLine($"ACTUAL: URL='{Driver.Url}', StillOnRegisterPage={stillOnPage}, ErrorShown={error}, PwdMinLength={pwdMinLen}, PwdComplexityRegex='{pwdRegex}'");
             Assert.That(stillOnPage, Is.True);
+            Assert.That(pwdMinLen, Is.GreaterThanOrEqualTo(8),
+                $"Chính sách mật khẩu yếu trên /Account/Register: chỉ yêu cầu tối thiểu {pwdMinLen} ký tự (chuẩn an toàn >= 8 ký tự kèm chữ hoa/số/ký tự đặc biệt).");
         }
 
         [Test]

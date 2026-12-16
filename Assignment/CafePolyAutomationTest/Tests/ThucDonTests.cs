@@ -2,6 +2,7 @@ using System.Text.RegularExpressions;
 using CafePolyAutomationTest.Core;
 using CafePolyAutomationTest.Pages;
 using NUnit.Framework;
+using OpenQA.Selenium;
 
 namespace CafePolyAutomationTest.Tests
 {
@@ -23,15 +24,17 @@ namespace CafePolyAutomationTest.Tests
             var searchDisplayed = menuPage.IsSearchBoxDisplayed();
             var dbProductCount = DatabaseHelper.GetProductCount(Config);
 
-            var actual = (countText.Contains("Hiển thị") && countText.Contains("món") && searchDisplayed && dbProductCount > 0)
-                ? $"Trang Thực đơn hiển thị '{countText}' và ô tìm kiếm món ({dbProductCount} món trong DB)."
-                : $"Trạng thái='{countText}', Ô tìm kiếm={(searchDisplayed ? "Hiển thị" : "Không hiển thị")}, DB={dbProductCount} món.";
+            var hasPriceSort = Driver.FindElements(By.CssSelector("select[name*='sort' i], a[href*='sort=' i]")).Count > 0;
+            var actual = (countText.Contains("Hiển thị") && countText.Contains("món") && searchDisplayed && dbProductCount > 0 && hasPriceSort)
+                ? $"Trang Thực đơn hiển thị '{countText}', ô tìm kiếm món và bộ lọc sắp xếp giá ({dbProductCount} món trong DB)."
+                : $"Trang Thực đơn hiển thị '{countText}' ({dbProductCount} món DB) nhưng thiếu bộ lọc sắp xếp theo giá (SortByPrice={hasPriceSort}).";
             TestContext.WriteLine($"ACTUAL: {actual}");
 
             Assert.That(countText, Does.Contain("Hiển thị"));
             Assert.That(countText, Does.Contain("món"));
             Assert.That(searchDisplayed, Is.True);
             Assert.That(dbProductCount, Is.GreaterThan(0));
+            Assert.That(hasPriceSort, Is.True, "Trang Thực đơn cần có bộ lọc sắp xếp món theo giá (tăng/giảm) khi hiển thị nhiều món.");
         }
 
         [Test]
@@ -67,12 +70,15 @@ namespace CafePolyAutomationTest.Tests
             menuPage.ClickHeaderCartButton();
 
             var redirectedOrModal = menuPage.WaitForLoginRedirectOrModal();
-            var actual = redirectedOrModal
-                ? $"Đã chuyển hướng về trang Đăng nhập hoặc hiển thị hộp thoại Đăng nhập (URL: '{menuPage.CurrentUrl}')."
-                : $"Không chuyển hướng hoặc hiển thị hộp thoại Đăng nhập (URL: '{menuPage.CurrentUrl}').";
+            var isRedirectedToLoginUrl = menuPage.CurrentUrl.Contains("/Account/Login", System.StringComparison.OrdinalIgnoreCase);
+            var actual = isRedirectedToLoginUrl
+                ? $"Đã chuyển hướng chuẩn sang trang Đăng nhập ('{menuPage.CurrentUrl}')."
+                : $"Chỉ bật hộp thoại đăng nhập, URL chưa chuyển hướng về /Account/Login?ReturnUrl=... (URL hiện tại: '{menuPage.CurrentUrl}').";
             TestContext.WriteLine($"ACTUAL: {actual}");
 
             Assert.That(redirectedOrModal, Is.True);
+            Assert.That(menuPage.CurrentUrl, Does.Contain("/Account/Login").IgnoreCase,
+                $"Chưa chuyển hướng URL về /Account/Login?ReturnUrl=... khi bấm giỏ hàng lúc chưa đăng nhập (URL hiện tại: '{menuPage.CurrentUrl}').");
         }
 
         [Test]
