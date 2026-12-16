@@ -31,11 +31,21 @@ namespace CafePolyAutomationTest.Pages
             });
         }
 
-        public void ClickMenuNav() => Driver.FindElement(NavMenuLinkLocator).Click();
+        private void ClickNavLink(By locator, string expectedUrlPart)
+        {
+            var js = (IJavaScriptExecutor)Driver;
+            Wait.Until(d => Equals(js.ExecuteScript("return document.readyState"), "complete"));
+            js.ExecuteScript("window.scrollTo(0, 0);");
+            WaitVisible(locator);
+            Click(locator);
+            Wait.Until(d => d.Url.Contains(expectedUrlPart));
+        }
 
-        public void ClickBookNav() => Driver.FindElement(NavBookLinkLocator).Click();
+        public void ClickMenuNav() => ClickNavLink(NavMenuLinkLocator, "/CustomerOrder/Menu");
 
-        public void ClickLocationNav() => Driver.FindElement(NavLocationLinkLocator).Click();
+        public void ClickBookNav() => ClickNavLink(NavBookLinkLocator, "/Reservation/Book");
+
+        public void ClickLocationNav() => ClickNavLink(NavLocationLinkLocator, "/Home/Location");
 
         public string GetBodyText() => Driver.FindElement(BodyLocator).Text;
     }
