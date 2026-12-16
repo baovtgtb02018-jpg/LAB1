@@ -1,355 +1,117 @@
-![Selenium .NET CI](https://img.shields.io/badge/Selenium%20.NET%20CI-passing-brightgreen)
-# Hướng dẫn chạy Project
+# CafePoly Automation Test Suite — Nhóm 6 (`SOF3091`)
 
-Dưới đây là các lệnh cần thiết để thiết lập và kiểm thử dự án:
+[![CafePoly Automation Tests CI](https://github.com/baovtgtb02018-jpg/LAB1/actions/workflows/ci-tests.yml/badge.svg)](https://github.com/baovtgtb02018-jpg/LAB1/actions/workflows/ci-tests.yml)
 
-1. Khôi phục các thư viện phụ thuộc:
-`dotnet restore`
+Dự án kiểm thử tự động **End-to-End UI + SQL Server** cho hệ thống quản lý và đặt đồ uống **Cafe Nhóm 6** (`http://cafepoly.runasp.net`), xây dựng theo kiến trúc **Page Object Model (POM)** trên **.NET 10 + NUnit 4 + Selenium WebDriver**, tích hợp xuất báo cáo **HTML / PDF / Excel (ClosedXML 13 cột kèm ảnh chụp)** và chạy tự động qua **GitHub Actions CI/CD**.
 
-2. Chạy kiểm thử tự động:
-`dotnet test`
+---
 
-Trí tuệ nhân tạo thực sự là một trợ lý đắc lực để tăng tốc quy trình phát triển phần mềm, đặc biệt hữu ích khi cần tạo nhanh cấu trúc mã boilerplate, viết kịch bản kiểm thử tự động hay khoanh vùng lỗi cú pháp. Tuy nhiên, AI thường tỏ ra thiếu chính xác và dễ bị "ảo giác" thông tin khi phải xử lý các luồng logic nghiệp vụ phức tạp hoặc cấu hình framework đặc thù của từng dự án. Nó đôi khi gọi sai phiên bản thư viện, đề xuất các hàm không tồn tại, hoặc bỏ qua tính bảo mật của luồng dữ liệu. Do đó, AI cực kỳ hiệu quả để giải quyết các tác vụ lặp đi lặp lại và gợi ý hướng đi, nhưng người lập trình luôn phải kiểm chứng lại code để đảm bảo ứng dụng hoạt động chính xác.
+## 1. Tổng quan độ phủ kiểm thử (25/25 Use Case — 100%)
 
-| Phần tử   | Locator 1 (Ưu tiên)   | Locator 2                          | Lý do chọn                    |
-| :-------- | :-------------------- | :--------------------------------- | :---------------------------- |
-| Username  | #user-name            | [data-test="username"]             | id là duy nhất, dễ đọc.       |
-| Password  | #password             | [data-test="password"]             | id là duy nhất.               |
-| Nút Login | #login-button         | [data-test="login-button"]         | id là duy nhất.               |
-| Tên SP    | #item_4_title_link    | [data-test="inventory-item-name"]  | id duy nhất cho từng SP.      |
-| Giá SP    | .inventory_item_price | [data-test="inventory-item-price"] | Class dùng chung cho mọi giá. |
+- **Tổng Use Case bao phủ:** `UC01` – `UC25` (**25 / 25 Use Case**)
+- **Tổng số Test Case thiết kế:** **107 Test Case** ([`TestCases_ToanDuAn_25UC.xlsx`](Assignment/docs/TestCases_ToanDuAn_25UC.xlsx) | [`TestCases_ToanDuAn_25UC.md`](Assignment/docs/TestCases_ToanDuAn_25UC.md)):
+  - **55 Automated Test Case (`TC01–TC55`):** Chạy ổn định **54/54 Passed (0 Failed, 0 Skipped)** trên cả máy cá nhân và GitHub Actions CI (`TC23` được gắn `[Explicit]` để không tạo tài khoản rác trong CSDL thật `db85539`).
+  - **52 Manual Test Case (`M-UC01-01` – `M-UC25-01`):** Bao phủ các luồng nhạy cảm/phần cứng (OTP Gmail SMTP, AI FaceID 360°, In nhiệt K80, Admin duyệt chi trả bảng lương 4 bước, VietQR chuyển khoản thật, CRUD ghi/xóa CSDL).
+- **25 Sơ đồ Workflow Positive / Negative (`UC01–UC25`):** [`Workflow_Positive_Negative_25UC.md`](Assignment/docs/Workflow_Positive_Negative_25UC.md) và bộ 25 ảnh PNG tại [`Assignment/docs/Workflows_25UC/`](Assignment/docs/Workflows_25UC/).
+- **Bảng chọn lọc AI có kiểm soát (`GIỮ / SỬA / BỎ` + Bắt lỗi AI):** [`Bang_Chon_Loc_AI_CafePoly.xlsx`](Assignment/docs/Bang_Chon_Loc_AI_CafePoly.xlsx) | [`Bang_Chon_Loc_AI_CafePoly.md`](Assignment/docs/Bang_Chon_Loc_AI_CafePoly.md).
 
-Nhận xét kết quả của AI:
-AI đã đề xuất rất chính xác việc ưu tiên sử dụng thuộc tính data-test làm CSS Selector vì đây là thuộc tính sinh ra để phục vụ automation test, giúp locator không bị gãy khi UI thay đổi. Khi tôi copy locator [data-test='add-to-cart-sauce-labs-backpack'] dán vào tab Elements và tìm bằng Ctrl+F, kết quả trả về đúng 1 of 1 như mong đợi. Tuy nhiên, AI chưa nhắc đến điểm trừ là locator này bị gắn cứng (hardcode) với tên một sản phẩm cụ thể, nếu muốn tái sử dụng cho nút Add to cart khác thì cần phải tham số hóa.
+---
 
-Phần A giải thích
-Ở test không có Wait, Selenium tìm phần tử #finish ngay sau khi bấm Start. Tuy nhiên, phần tử này được JavaScript tạo ra sau vài giây, nên Selenium không tìm thấy và quăng lỗi NoSuchElementException. Ở test có Wait, Selenium kiên nhẫn chờ đến khi phần tử xuất hiện (tối đa 10 giây) nên đã tìm thấy và test Passed thành công.
+## 2. Công nghệ & Thư viện sử dụng
 
-Nhận xét AI
-AI đã xác định đúng nguyên nhân gây ra lỗi NoSuchElementException là do Selenium tìm phần tử quá sớm. Gợi ý sử dụng WebDriverWait kết hợp Until là phù hợp với yêu cầu bài Lab 3. Sau khi thêm Explicit Wait, tôi kiểm chứng bằng cách chạy lại test và nhận thấy test có thể Pass ổn định hơn. AI cũng đề xuất một số cách chờ khác, tuy nhiên Thread.Sleep không phù hợp với yêu cầu của đề. Qua bài tập này, tôi hiểu rõ hơn nguyên nhân gây ra Flaky Test và cách sử dụng Explicit Wait để khắc phục.
+| Thành phần | Công nghệ / Phiên bản | Vai trò |
+| :--- | :--- | :--- |
+| **Ngôn ngữ & Runtime** | C# / `.NET 10.0` | Xây dựng test framework và tool xuất báo cáo |
+| **Test Framework** | `NUnit 4.3.2`, `NUnit3TestAdapter 5.0.0`, `Microsoft.NET.Test.Sdk 17.14.0` | Tổ chức TestFixture, Assert, Filter và xuất `.trx` |
+| **UI Automation** | `Selenium.WebDriver 4.54.0`, `Selenium.Support 4.54.0` | Điều khiển Chrome/Edge (Headless & UI) chuẩn POM + Explicit Wait |
+| **Cơ sở dữ liệu** | `Microsoft.Data.SqlClient 8.0.0` | Đối chiếu trực tiếp dữ liệu UI với SQL Server `db85539` |
+| **Xuất báo cáo** | PowerShell + `ClosedXML 0.105.0` (`ReportGenerator`) | Tự động xuất HTML, PDF, XLSX (13 cột nhúng ảnh PNG) & Log |
+| **CI/CD** | GitHub Actions ([`.github/workflows/ci-tests.yml`](.github/workflows/ci-tests.yml)) | Tự chạy 54 test Headless trên `ubuntu-latest` & lưu artifact `cafepoly-test-results` |
 
-file code test
-using NUnit.Framework;
-using NUnit.Framework.Interfaces;
-using OpenQA.Selenium;
-using OpenQA.Selenium.Edge; // Đã đổi sang thư viện của Edge
-using OpenQA.Selenium.Support.UI;
-using System;
-using System.Collections.Generic;
-using System.IO;
+---
 
-namespace SauceDemoTests
-{
-    public class Lab3Tests
-    {
-        IWebDriver driver;
-        WebDriverWait wait;
-
-        [SetUp]
-        public void Setup()
-        {
-            // Khởi tạo EdgeDriver thay vì ChromeDriver để fix lỗi Win32Exception
-            driver = new EdgeDriver();
-            driver.Manage().Window.Maximize();
-            // Chỉ dùng Explicit Wait 10s, KHÔNG dùng Implicit Wait theo yêu cầu
-            wait = new WebDriverWait(driver, TimeSpan.FromSeconds(10));
-        }
-
-        // ================= PHẦN A =================
-        [Test]
-        public void PartA_Step1_NoWait_ShouldFail()
-        {
-            // Cố tình để test này RỚT để lấy ảnh chụp màn hình cho Phần D
-            driver.Navigate().GoToUrl("https://the-internet.herokuapp.com/dynamic_loading/2");
-            driver.FindElement(By.CssSelector("#start button")).Click();
-            
-            // Tìm ngay phần tử khi JavaScript chưa kịp tạo ra -> Sẽ văng NoSuchElementException
-            var finishText = driver.FindElement(By.Id("finish")).Text;
-        }
-
-        [Test]
-        public void PartA_Step2_ExplicitWait_ShouldPass()
-        {
-            driver.Navigate().GoToUrl("https://the-internet.herokuapp.com/dynamic_loading/2");
-            driver.FindElement(By.CssSelector("#start button")).Click();
-            
-            // Dùng Explicit Wait chờ đến khi phần tử #finish xuất hiện
-            var finishElement = wait.Until(d => d.FindElement(By.Id("finish")));
-            Assert.That(finishElement.Text, Is.EqualTo("Hello World!"));
-        }
-
-        // ================= PHẦN B =================
-        [Test]
-        public void PartB_DropdownAndAssertPrice()
-        {
-            driver.Navigate().GoToUrl("https://www.saucedemo.com/");
-            driver.FindElement(By.Id("user-name")).SendKeys("standard_user");
-            driver.FindElement(By.Id("password")).SendKeys("secret_sauce");
-            driver.FindElement(By.Id("login-button")).Click();
-
-            var sortDropdown = driver.FindElement(By.ClassName("product_sort_container"));
-            var select = new SelectElement(sortDropdown);
-            select.SelectByText("Price (low to high)");
-
-            var priceElements = driver.FindElements(By.ClassName("inventory_item_price"));
-            List<double> prices = new List<double>();
-
-            foreach (var element in priceElements)
-            {
-                string priceText = element.Text.Replace("$", "").Trim();
-                double price = double.Parse(priceText, System.Globalization.CultureInfo.InvariantCulture);
-                prices.Add(price);
-            }
-
-            // Assert giá thực sự tăng dần
-            Assert.That(prices, Is.Ordered.Ascending, "Lỗi: Danh sách giá không được sắp xếp tăng dần!");
-        }
-
-        // ================= PHẦN C =================
-        [Test]
-        public void PartC_AlertHandling()
-        {
-            driver.Navigate().GoToUrl("https://the-internet.herokuapp.com/javascript_alerts");
-            
-            // 1. Alert (Accept)
-            driver.FindElement(By.XPath("//button[text()='Click for JS Alert']")).Click();
-            driver.SwitchTo().Alert().Accept();
-            Assert.That(driver.FindElement(By.Id("result")).Text, Is.EqualTo("You successfully clicked an alert"));
-            
-            // 2. Confirm (Dismiss)
-            driver.FindElement(By.XPath("//button[text()='Click for JS Confirm']")).Click();
-            driver.SwitchTo().Alert().Dismiss();
-            Assert.That(driver.FindElement(By.Id("result")).Text, Is.EqualTo("You clicked: Cancel"));
-            
-            // 3. Prompt (SendKeys + Accept)
-            driver.FindElement(By.XPath("//button[text()='Click for JS Prompt']")).Click();
-            var prompt = driver.SwitchTo().Alert();
-            prompt.SendKeys("Phạm Thành Đạt");
-            prompt.Accept();
-            Assert.That(driver.FindElement(By.Id("result")).Text, Is.EqualTo("You entered: Phạm Thành Đạt"));
-        }
-
-        [Test]
-        public void PartC_IframeHandling()
-        {
-            driver.Navigate().GoToUrl("https://the-internet.herokuapp.com/iframe");
-            
-            // Chuyển vào Iframe
-            driver.SwitchTo().Frame("mce_0_ifr");
-            var editor = driver.FindElement(By.Id("tinymce"));
-            editor.Clear();
-            editor.SendKeys("Đạt đang test iframe!");
-            
-            // Trở về trang gốc
-            driver.SwitchTo().DefaultContent();
-        }
-
-        // ================= PHẦN D =================
-        [TearDown]
-        public void TearDown()
-        {
-            if (driver != null)
-            {
-                // Chỉ chụp ảnh khi test thất bại
-                if (TestContext.CurrentContext.Result.Outcome.Status == TestStatus.Failed)
-                {
-                    var screenshot = ((ITakesScreenshot)driver).GetScreenshot();
-                    string testName = TestContext.CurrentContext.Test.Name;
-                    
-                    // Tạo thư mục screenshots nếu chưa có
-                    string screenshotDir = Path.Combine(TestContext.CurrentContext.WorkDirectory, "screenshots");
-                    Directory.CreateDirectory(screenshotDir);
-                    
-                    string path = Path.Combine(screenshotDir, $"{testName}.png");
-                    screenshot.SaveAsFile(path);
-                    
-                    // Đính kèm vào báo cáo test
-                    TestContext.AddTestAttachment(path);
-                }
-                
-                driver.Quit();
-                driver.Dispose(); 
-            }
-        }
-    }
-}
-// Cap nhat ghi chu hoan chinh sau khi giai quyet conflict
-
-### TC01 – Đăng nhập thành công
-
-| Trường               | Nội dung                                                                              |
-| :------------------- | :------------------------------------------------------------------------------------ |
-| Test ID              | TC_LOGIN_01                                                                           |
-| Tiêu đề              | Đăng nhập thành công với tài khoản hợp lệ                                             |
-| Điều kiện tiên quyết | Mở trang https://www.saucedemo.com/                                                   |
-| Các bước thực hiện   | 1. Nhập standard_user vào Username. 2. Nhập secret_sauce vào Password. 3. Nhấn Login. |
-| Dữ liệu kiểm thử     | Username: standard_user / Password: secret_sauce                                      |
-| Kết quả mong đợi     | 1. Chuyển sang /inventory.html. 2. Hiển thị tiêu đề Products. 3. Không có lỗi.        |
-| Độ ưu tiên           | High (Smoke)                                                                          |
-
-### TC02 – Sai mật khẩu
-
-| Trường               | Nội dung                                                                                |
-| :------------------- | :-------------------------------------------------------------------------------------- |
-| Test ID              | TC_LOGIN_02                                                                             |
-| Tiêu đề              | Hiển thị lỗi khi nhập sai mật khẩu                                                      |
-| Điều kiện tiên quyết | Mở trang https://www.saucedemo.com/                                                     |
-| Các bước thực hiện   | 1. Nhập standard_user vào Username. 2. Nhập wrong_password vào Password. 3. Nhấn Login. |
-| Dữ liệu kiểm thử     | Username: standard_user / Password: wrong_password                                      |
-| Kết quả mong đợi     | 1. Không đăng nhập được. 2. Lỗi: "Epic sadface: Username and password do not match any user in this service". 3. Nút X đóng được thông báo.                                                                          |
-| Độ ưu tiên           | High                                                                                    |
-
-### TC03 – Bỏ trống Username
-
-| Trường               | Nội dung                                                                |
-| :------------------- | :---------------------------------------------------------------------- |
-| Test ID              | TC_LOGIN_03                                                             |
-| Tiêu đề              | Hiển thị lỗi khi không nhập Username                                    |
-| Điều kiện tiên quyết | Mở trang https://www.saucedemo.com/                                     |
-| Các bước thực hiện   | 1. Để trống Username. 2. Nhập secret_sauce vào Password. 3. Nhấn Login. |
-| Dữ liệu kiểm thử     | Username: (trống) / Password: secret_sauce                              |
-| Kết quả mong đợi     | 1. Không đăng nhập được. 2. Lỗi: "Epic sadface: Username is required". 3. Trường Username được đánh  dấu lỗi.                                                                                         |
-| Độ ưu tiên           | Medium                                                                  |
-
-### TC04 – Tài khoản bị khóa
-
-| Trường               | Nội dung                                                                                |
-| :------------------- | :-------------------------------------------------------------------------------------- |
-| Test ID              | TC_LOGIN_04                                                                             |
-| Tiêu đề              | Ngăn chặn đăng nhập của tài khoản bị khóa                                               |
-| Điều kiện tiên quyết | Mở trang https://www.saucedemo.com/                                                     |
-| Các bước thực hiện   | 1. Nhập locked_out_user vào Username. 2. Nhập secret_sauce vào Password. 3. Nhấn Login. |
-| Dữ liệu kiểm thử     | Username: locked_out_user / Password: secret_sauce                                      |
-| Kết quả mong đợi     | 1. Từ chối đăng nhập. 2. Lỗi: "Epic sadface: Sorry, this user has been locked out.". 3. Không truy cập được trang sản phẩm.   |
-| Độ ưu tiên           | High (Security)                                                                         |
-
-### TC05 – Bỏ trống cả hai trường
-
-| Trường               | Nội dung                                                                                             |
-| :------------------- | :--------------------------------------------------------------------------------------------------- |
-| Test ID              | TC_LOGIN_05                                                                                          |
-| Tiêu đề              | Hiển thị lỗi khi không nhập bất kỳ thông tin nào                                                     |
-| Điều kiện tiên quyết | Mở trang https://www.saucedemo.com/                                                                  |
-| Các bước thực hiện   | 1. Để trống cả Username và Password. 2. Nhấn Login.                                                  |
-| Dữ liệu kiểm thử     | Username: (trống) / Password: (trống)                                                                |
-| Kết quả mong đợi     | 1. Không gửi form. 2. Lỗi: "Epic sadface: Username is required". 3. Trang giữ nguyên trạng thái lỗi. |
-| Độ ưu tiên           | Medium                                                                                               |
-
-#  Framework Kiểm Thử Tự Động - SauceDemo (FPT Polytechnic)
-
-[![CI Tests](https://github.com/baovtgtb02018-jpg/LAB1/actions/workflows/tests.yml/badge.svg)](https://github.com/baovtgtb02018-jpg/LAB1/actions)
-
-Dự án kiểm thử tự động UI với Selenium WebDriver, viết bằng C# .NET và NUnit. 
-Đây là bài tập lớn (Assignment) môn Kiểm thử nâng cao cùng AI - Yêu cầu áp dụng Page Object Model (POM), Data-Driven Testing (JSON) và tích hợp CI/CD qua GitHub Actions.
-
-##  Công nghệ & Thư viện sử dụng
-- **Ngôn ngữ:** C# (.NET 8.0)
-- **Framework Test:** NUnit & NUnit3TestAdapter
-- **Công cụ UI:** Selenium WebDriver
-- **Thiết kế & Data:** Page Object Model (POM), `appsettings.json`, Data-driven bằng file JSON.
-- **CI/CD:** GitHub Actions (Chạy ngầm Chrome Headless trên máy ảo Ubuntu).
-
-##  Cấu trúc dự án
-```text
-📦 ASM
- ┣ 📂 Config        # Chứa class cấu hình (đọc từ appsettings)
- ┣ 📂 Pages         # File BasePage xử lý WebDriverWait và các POM (LoginPage, InventoryPage...)
- ┣ 📂 Tests         # Class BaseTest quản lý Driver và kịch bản Test
- ┣ 📂 TestData      # Dữ liệu Data-Driven (login_data.json chứa 6 ca test biên/lỗi/thường)
- ┣ 📜 appsettings.json # Cấu hình môi trường (URL, Browser, Timeout, Headless)
- ┗ 📜 README.md
-
- # Phần E: Thẩm định kết quả AI khi refactor sang Page Object Model
-
-## 1. Công cụ AI sử dụng
-
-- Công cụ: ChatGPT  <!-- ghi rõ phiên bản nếu biết, ví dụ GPT-5 -->
-- Ngày sử dụng: ../../2026  <!-- ĐIỀN -->
-- Đối tượng refactor: `LoginTests.cs` (NUnit + Selenium, trang https://www.saucedemo.com/)
-
-## 2. Prompt đã gửi
+## 3. Cấu trúc thư mục
 
 ```text
-<!-- DÁN NGUYÊN VĂN prompt bạn đã gửi cho ChatGPT, không sửa -->
+LAB1
+├── .github/workflows/
+│   └── ci-tests.yml                        # Workflow CI/CD: Build, Test 54 ca, Xuất báo cáo & Upload Artifact
+├── Assignment/
+│   ├── CafePolyAutomationTest/             # Dự án kiểm thử chính (NUnit + Selenium + SQL)
+│   │   ├── Config/TestConfig.cs            # Đọc cấu hình từ env var, appsettings.Local.json, .runsettings
+│   │   ├── Core/                           # BaseTest (chụp ảnh TearDown), DriverFactory, DatabaseHelper
+│   │   ├── Data/                           # users.json & test_cases.json (metadata 55 automated TC)
+│   │   ├── Pages/                          # Page Objects: BasePage, HomePage, LoginPage, RegisterPage, MenuPage, AccountSecurityPage, BackofficePage, AssistantPage, LocationPage
+│   │   ├── Tests/                          # TrangChuTests, DangNhapTests, DangKyTests, ThucDonTests, DatBanTests, TroLyAiTests, TaiKhoanBaoMatTests, NghiepVuQuayVaQuanTriTests
+│   │   ├── appsettings.json                # Cấu hình công khai (không chứa mật khẩu/secret)
+│   │   ├── CafePoly.runsettings            # Cấu hình NUnit / Headless / Timeout
+│   │   └── CafePolyAutomationTest.csproj
+│   ├── docs/                               # Tài liệu nộp giảng viên & minh chứng
+│   │   ├── TestCases_ToanDuAn_25UC.xlsx    # Bộ 107 Test Case phủ 25/25 UC (có công thức thống kê)
+│   │   ├── Bang_Chon_Loc_AI_CafePoly.xlsx  # Bảng chọn lọc AI (GIỮ/SỬA/BỎ), Checklist 6 điểm & Lỗi AI
+│   │   ├── Workflow_Positive_Negative_25UC.md
+│   │   └── Workflows_25UC/                 # 25 ảnh sơ đồ luồng đi PNG (UC01_Workflow.png – UC25_Workflow.png)
+│   └── CafePolyAutomationTest.slnx
+├── Code/
+│   └── Export-TestReportExcel.ps1          # Script PowerShell xuất báo cáo HTML, PDF, XLSX & Log từ .trx
+├── ReportGenerator/                        # Ứng dụng .NET xuất Excel ClosedXML 13 cột kèm ảnh PNG
+├── Labs/                                   # Lưu trữ báo cáo các bài Lab1–Lab7 của nhóm
+└── README.md
 ```
 
-## 3. Kết quả AI trả về
+---
 
-AI trả về file `POM_Refactor.zip` gồm 4 file:
+## 4. Hướng dẫn cài đặt & chạy kiểm thử từ repo mới clone
 
-| File | Nội dung |
-|---|---|
-| `Pages/BasePage.cs` | Lớp trừu tượng giữ `driver`, `wait` và hàm `Tim(By)` có chờ |
-| `Pages/LoginPage.cs` | `DangNhap(tk, mk)` trả về `InventoryPage`, `LayThongBaoLoi()` |
-| `Pages/InventoryPage.cs` | `DaHienThi()`, `SapXep()`, `LayDanhSachGia()`, `LayDanhSachTenSanPham()`, `LaySoLuongSanPham()`, `LayTieuDeTrang()` |
-| `LoginTests.cs` | File test sau refactor, gọi qua Page Object |
+### Bước 1: Clone repo và build dự án
+```bash
+git clone https://github.com/baovtgtb02018-jpg/LAB1.git
+cd LAB1
+dotnet restore Assignment/CafePolyAutomationTest/CafePolyAutomationTest.csproj
+dotnet build Assignment/CafePolyAutomationTest/CafePolyAutomationTest.csproj --configuration Release
+```
 
-## 4. Thẩm định
+### Bước 2: Cấu hình chuỗi kết nối SQL Server (tùy chọn bảo mật, không commit lên Git)
+- **Cách A (Biến môi trường PowerShell / CI):**
+  ```powershell
+  $env:CAFE_CONNECTION_STRING="Server=<SERVER>; Database=<DB>; User Id=<USER>; Password=<PASSWORD>; Encrypt=True; TrustServerCertificate=True; MultipleActiveResultSets=True;"
+  ```
+- **Cách B (File cục bộ `appsettings.Local.json` đã được `.gitignore` chặn đẩy lên Git):**
+  Tạo file `Assignment/CafePolyAutomationTest/appsettings.Local.json` với nội dung:
+  ```json
+  {
+    "ConnectionString": "Server=<SERVER>; Database=<DB>; User Id=<USER>; Password=<PASSWORD>; Encrypt=True; TrustServerCertificate=True; MultipleActiveResultSets=True;"
+  }
+  ```
 
-### 4.1. Các tiêu chí đã kiểm
+### Bước 3: Chạy kiểm thử tự động & xuất báo cáo
+- **Chạy toàn bộ 54 ca tự động an toàn (bỏ `TC23` `[Explicit]`):**
+  ```powershell
+  dotnet test Assignment/CafePolyAutomationTest/CafePolyAutomationTest.csproj --no-build --configuration Release --filter "FullyQualifiedName!~TC23"
+  ```
+- **Chạy chế độ ẩn Chrome (`Headless=true`):**
+  ```powershell
+  dotnet test Assignment/CafePolyAutomationTest/CafePolyAutomationTest.csproj --no-build --configuration Release --filter "FullyQualifiedName!~TC23" -- 'TestRunParameters.Parameter(name=\"Headless\", value=\"true\")'
+  ```
+- **Chạy nhanh 1 nhóm kiểm thử khi demo:**
+  ```powershell
+  dotnet test Assignment/CafePolyAutomationTest/CafePolyAutomationTest.csproj --filter "FullyQualifiedName~TaiKhoanBaoMatTests"
+  ```
+- **Chạy test & tự động xuất báo cáo HTML / PDF / Excel (13 cột kèm ảnh PNG):**
+  ```powershell
+  ./Code/Export-TestReportExcel.ps1 -RunTest -Open
+  ```
 
-| Tiêu chí | Cách kiểm | Kết quả |
-|---|---|---|
-| File test không còn chữ `By` | Tìm `By` trong `LoginTests.cs` | Đạt |
-| Không có `Assert` trong Page | Tìm `Assert` trong thư mục `Pages` | Đạt |
-| Không Page nào trả về `IWebElement` | Tìm `IWebElement` trong `Pages` | Đạt |
-| Locator là `private readonly` | Đọc từng dòng khai báo `By` | Đạt |
-| Page kế thừa `BasePage`, không khai báo lại driver/wait | Đọc đầu mỗi class | Đạt |
-| Tên hành vi theo việc người dùng làm | Đọc tên hàm public | Đạt |
-| Chuyển trang trả `new TrangMoi(driver)`, ở lại trang trả `this` | Đọc từng hàm | Đạt |
-| Mọi thao tác tìm phần tử đi qua `Tim()` | Tìm `driver.Find` trong `Pages` | **Không đạt** (xem lỗi 2) |
-| Giữ nguyên hành vi của test | So Assert trước và sau | **Không đạt** (xem lỗi 1) |
-| `dotnet build` / `dotnet test` cho kết quả giống trước | Chạy thật, so ảnh | <!-- ĐIỀN sau khi chạy --> |
+---
 
-### 4.2. Các chỗ AI làm sai hoặc chưa đúng quy ước
+## 5. Minh họa trực quan Workflow & Ma trận Test Case
 
-**Lỗi 1: Đổi hành vi của Assert trong `Login_InvalidCredentials_ShouldShowErrorMessage`.**
-- Code gốc: `Assert.That(errorMessage.Displayed, Is.True, ...)` kiểm thông báo lỗi có hiển thị.
-- AI viết lại: `Assert.That(string.IsNullOrEmpty(errorMessage), Is.False, ...)`, chỉ kiểm có chữ hay không.
-- Vì sao sai: refactor phải giữ nguyên hành vi. Assert mới yếu hơn Assert cũ. Lỗi này nhẹ vì `Tim()` có chờ phần tử hiển thị, nhưng ý nghĩa Assert đã khác.
+### Tổng quan Use Case → Test Case & Quy trình kiểm thử
+![Ma trận Use Case và Test Case](Assignment/docs/UseCase_Positive_Negative.png)
 
-**Lỗi 2: `InventoryPage` bỏ qua `Tim()`, gọi thẳng `driver.FindElements`, `driver.Url`, `driver.Title`.**
-- Vị trí: `InventoryPage.cs` các dòng 22, 36, 45, 53, 58.
-- Vì sao sai: quy ước là mọi thao tác tìm phần tử phải đi qua hàm có chờ trong `BasePage`. `BasePage` chỉ có `Tim()` cho một phần tử, không có hàm tìm nhiều phần tử, nên AI lách qua `driver`.
+![Quy trình Workflow Positive / Negative](Assignment/docs/Workflow_Positive_Negative.png)
 
-**Lỗi 3: Locator `khuVucSanPham` được khai báo nhưng không dùng.**
-- Là code thừa, gây rối khi bảo trì.
-
-**Lỗi 4: Hàm `DaHienThi()` đặt tên gây hiểu nhầm.**
-- Hàm chỉ kiểm URL có chứa `inventory.html`, không kiểm trang đã hiển thị nội dung gì.
-
-**Lỗi 5: `LayTieuDeTrang()` đặt sai vị trí.**
-- Tiêu đề trang là thuộc tính chung của mọi trang, nên đặt trong `BasePage`.
-
-**Lỗi 6: Tách tên và giá thành hai danh sách riêng rồi ghép bằng chỉ số `names[i]`, `prices[i]`.**
-- Code gốc đọc từng sản phẩm một. Cách mới có nguy cơ lệch hoặc lỗi chỉ số nếu hai danh sách có độ dài khác nhau.
-
-**Lỗi 7: Không xử lý việc trộn `ImplicitWait` 5 giây (trong `Setup`) với `WebDriverWait` 10 giây (trong `BasePage`).**
-- Trộn hai kiểu chờ có thể làm thời gian chờ lâu và khó đoán. AI không cảnh báo điều này.
-
-### 4.3. Điểm AI làm tốt
-
-- Sửa được lỗi `driver` / `_driver` không thống nhất của file gốc.
-- Thêm `using System.Text.Json;`.
-- Thêm điều kiện `_driver != null` trước khi chụp ảnh trong `TearDown`.
-
-### 4.4. Cách tôi sửa
-
-<!-- CHỈ GHI NHỮNG GÌ BẠN THỰC SỰ ĐÃ SỬA. Gợi ý: -->
-- Lỗi 1: trả lại Assert kiểm hiển thị, bổ sung hàm `ThongBaoLoiDaHienThi()` trong `LoginPage` trả về `bool`, Assert nằm trong file test.
-- Lỗi 2: thêm hàm tìm nhiều phần tử có chờ (`TimNhieu(By)`) vào `BasePage`, `InventoryPage` dùng hàm này.
-- Lỗi 3: xóa locator `khuVucSanPham`.
-
-## 5. Kết quả chạy test
-
-| | Trước refactor | Sau refactor |
-|---|---|---|
-| Số test | 4 | 4 |
-| Xanh | 3 | <!-- ĐIỀN --> |
-| Đỏ | 1 (`Test_IntentionalFail_ToCaptureScreenshot`, cố tình fail) | <!-- ĐIỀN --> |
-
-Ảnh minh chứng: `docs/truoc-refactor.png`, `docs/sau-refactor.png`  <!-- ĐỔI theo tên file thật -->
-
-## 6. Kết luận
-
-AI chuyển được phần lớn sang Page Object Model đúng quy ước (đóng gói locator, không Assert trong Page, không trả `IWebElement`), nhưng vẫn mắc lỗi thay đổi hành vi Assert và bỏ qua hàm chờ dùng chung. Vì vậy kết quả của AI cần được đọc và chạy thử thật trước khi dùng.
+### Ví dụ Sơ đồ Luồng đi Positive / Negative theo từng Use Case (`UC01–UC25`)
+| UC01 — Đăng nhập / Đăng ký | UC10 — Chấm công QR Động & FaceID | UC25 — ChatBot Gemini & SQL |
+| :---: | :---: | :---: |
+| ![UC01](Assignment/docs/Workflows_25UC/UC01_Workflow.png) | ![UC10](Assignment/docs/Workflows_25UC/UC10_Workflow.png) | ![UC25](Assignment/docs/Workflows_25UC/UC25_Workflow.png) |

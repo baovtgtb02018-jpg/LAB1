@@ -47,7 +47,21 @@ namespace CafePolyAutomationTest.Pages
             return userDropdown.Displayed;
         }
 
-        /// <summary>Mở menu người dùng rồi bấm Đăng xuất.</summary>
+        private void DismissToastsAndClick(IWebElement element)
+        {
+            var js = (IJavaScriptExecutor)Driver;
+            js.ExecuteScript("document.querySelectorAll('.toast, .toast-container').forEach(el => el.remove());");
+            try
+            {
+                element.Click();
+            }
+            catch (ElementClickInterceptedException)
+            {
+                js.ExecuteScript("arguments[0].click();", element);
+            }
+        }
+
+        /// <summary>Mở menu người dùng rồi bấm Đăng xuất (tránh toast thông báo che nút trên màn hình nhỏ).</summary>
         public void Logout()
         {
             var js = (IJavaScriptExecutor)Driver;
@@ -55,7 +69,7 @@ namespace CafePolyAutomationTest.Pages
                 Equals(js.ExecuteScript("return document.readyState === 'complete' && typeof bootstrap !== 'undefined';"), true));
 
             var dropdownEl = WaitVisible(UserDropdownLocator);
-            dropdownEl.Click();
+            DismissToastsAndClick(dropdownEl);
             System.Threading.Thread.Sleep(250);
 
             var logoutBtn = Driver.FindElements(LogoutLinkLocator)
@@ -66,7 +80,7 @@ namespace CafePolyAutomationTest.Pages
                 logoutBtn = WaitVisible(LogoutLinkLocator);
             }
 
-            logoutBtn.Click();
+            DismissToastsAndClick(logoutBtn);
 
             // Trong headless Chrome, thẻ <form class="d-inline w-100"> bên trong Popper dropdown đôi khi không nhận native click.
             var origWait = Driver.Manage().Timeouts().ImplicitWait;

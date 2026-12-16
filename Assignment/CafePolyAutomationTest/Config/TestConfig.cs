@@ -25,6 +25,10 @@ namespace CafePolyAutomationTest.Config
             return int.TryParse(raw, out var value) && value > 0 ? value : fallback;
         }
 
+        private static bool HasRealValue(string? value) =>
+            !string.IsNullOrWhiteSpace(value) &&
+            !value.Contains("YOUR_SERVER", StringComparison.OrdinalIgnoreCase);
+
         public static TestConfig Load()
         {
             var configPath = Path.Combine(AppContext.BaseDirectory, "appsettings.json");
@@ -34,6 +38,14 @@ namespace CafePolyAutomationTest.Config
                     PropertyNameCaseInsensitive = true
                 }) ?? new TestConfig()
                 : new TestConfig();
+
+            var localConfigPath = Path.Combine(AppContext.BaseDirectory, "appsettings.Local.json");
+            var localConnStr = File.Exists(localConfigPath)
+                ? (JsonSerializer.Deserialize<TestConfig>(File.ReadAllText(localConfigPath), new JsonSerializerOptions
+                {
+                    PropertyNameCaseInsensitive = true
+                })?.ConnectionString ?? string.Empty)
+                : string.Empty;
 
             // Ưu tiên đọc từ TestContext.Parameters (.runsettings / CLI override) trước
             var runUrl = TestContext.Parameters.Get("BaseUrl");
@@ -65,17 +77,18 @@ namespace CafePolyAutomationTest.Config
             }
 
             var envConnStr = System.Environment.GetEnvironmentVariable("CAFE_CONNECTION_STRING");
-            if (!string.IsNullOrWhiteSpace(envConnStr))
+            var runConnStr = TestContext.Parameters.Get("ConnectionString");
+            if (HasRealValue(envConnStr))
             {
-                config.ConnectionString = envConnStr;
+                config.ConnectionString = envConnStr!;
             }
-            else
+            else if (HasRealValue(localConnStr))
             {
-                var runConnStr = TestContext.Parameters.Get("ConnectionString");
-                if (!string.IsNullOrWhiteSpace(runConnStr))
-                {
-                    config.ConnectionString = runConnStr;
-                }
+                config.ConnectionString = localConnStr;
+            }
+            else if (HasRealValue(runConnStr))
+            {
+                config.ConnectionString = runConnStr!;
             }
 
             var runUsersPath = TestContext.Parameters.Get("UsersDataPath");
