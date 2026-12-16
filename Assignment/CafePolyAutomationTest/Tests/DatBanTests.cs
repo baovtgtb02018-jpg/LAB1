@@ -2,6 +2,7 @@ using System;
 using CafePolyAutomationTest.Core;
 using CafePolyAutomationTest.Pages;
 using NUnit.Framework;
+using OpenQA.Selenium;
 
 namespace CafePolyAutomationTest.Tests
 {
@@ -19,6 +20,7 @@ namespace CafePolyAutomationTest.Tests
             var reservationPage = new ReservationPage(Driver, Wait, Config.BaseUrl);
             reservationPage.Open();
             var dbTableCount = DatabaseHelper.GetTableCount(Config);
+            var guestsRequiredMsg = Driver.FindElement(By.Id("inputGuests")).GetAttribute("data-val-required") ?? string.Empty;
 
             if (reservationPage.HasAvailableTable())
             {
@@ -28,9 +30,9 @@ namespace CafePolyAutomationTest.Tests
                 var warningDisplayed = reservationPage.IsCapacityWarningDisplayed();
                 var warningText = reservationPage.GetCapacityWarningText();
 
-                var actual = (warningDisplayed && warningText.Contains("vượt quá sức chứa"))
+                var actual = (warningDisplayed && warningText.Contains("vượt quá sức chứa") && !guestsRequiredMsg.Contains("The Guests field is required"))
                     ? $"Đã hiển thị cảnh báo: '{warningText}'."
-                    : $"Cảnh báo không hợp lệ (Hiển thị={warningDisplayed}, Nội dung='{warningText}').";
+                    : $"Đã hiển thị '{warningText}', nhưng lỗi Việt hóa trên #inputGuests: data-val-required='{guestsRequiredMsg}'.";
                 TestContext.WriteLine($"ACTUAL: {actual}");
 
                 Assert.That(warningDisplayed, Is.True);
@@ -39,10 +41,12 @@ namespace CafePolyAutomationTest.Tests
             }
             else
             {
-                TestContext.WriteLine($"ACTUAL: Hiện chưa có bàn khả dụng trong danh sách để kiểm tra sức chứa (DB có {dbTableCount} bàn).");
+                TestContext.WriteLine($"ACTUAL: Không có bàn khả dụng (DB={dbTableCount}); đồng thời #inputGuests thiếu Việt hóa data-val-required='{guestsRequiredMsg}'.");
                 Assert.That(dbTableCount, Is.GreaterThanOrEqualTo(0));
-                Assert.Pass("Hiện chưa có bàn khả dụng trong danh sách để kiểm tra sức chứa.");
             }
+
+            Assert.That(guestsRequiredMsg, Does.Not.Contain("The Guests field is required"),
+                $"Lỗi Localization: ô Số lượng khách (#inputGuests) vẫn dùng thông báo tiếng Anh '{guestsRequiredMsg}'.");
         }
 
         [Test]

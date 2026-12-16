@@ -18,14 +18,16 @@ namespace CafePolyAutomationTest.Tests
             var title = homePage.PageTitle;
             var dbName = DatabaseHelper.VerifyDatabaseConnection(Config);
 
-            var actual = (url.Contains("cafepoly.runasp.net") && title.Contains("Cafe Nhóm 6"))
+            var titleBrandCount = System.Text.RegularExpressions.Regex.Matches(title, "Cafe Nhóm 6").Count;
+            var actual = titleBrandCount == 1
                 ? $"Mở trang chủ thành công (URL: '{url}', tiêu đề: '{title}', DB: '{dbName}')."
-                : $"URL là '{url}', tiêu đề trang thực tế là '{title}' (không chứa 'Cafe Nhóm 6').";
+                : $"Lỗi tiêu đề SEO: '<title>' lặp cụm 'Cafe Nhóm 6' {titleBrandCount} lần ('{title}').";
             TestContext.WriteLine($"ACTUAL: {actual}");
 
             Assert.That(url, Does.Contain("cafepoly.runasp.net"));
             Assert.That(title, Does.Contain("Cafe Nhóm 6"));
             Assert.That(dbName, Is.EqualTo("db85539"));
+            Assert.That(titleBrandCount, Is.EqualTo(1), $"Tiêu đề trang chủ bị lặp tên thương hiệu 'Cafe Nhóm 6' {titleBrandCount} lần: '{title}'.");
         }
 
         [Test]

@@ -4,6 +4,7 @@ using System.Linq;
 using CafePolyAutomationTest.Core;
 using CafePolyAutomationTest.Pages;
 using NUnit.Framework;
+using OpenQA.Selenium;
 
 namespace CafePolyAutomationTest.Tests
 {
@@ -34,11 +35,14 @@ namespace CafePolyAutomationTest.Tests
             var title = page.GetPanelTitle();
             var quickButtons = page.GetQuickButtonTexts();
             var inputVisible = page.IsInputDisplayed();
+            var chatInputAria = Driver.FindElement(By.Id("cafeChatInput")).GetAttribute("aria-label") ?? string.Empty;
 
-            TestContext.WriteLine($"ACTUAL: Tiêu đề='{title}', Số nút nhanh={quickButtons.Count} [{string.Join(", ", quickButtons)}], Ô chat={inputVisible}");
+            TestContext.WriteLine($"ACTUAL: Tiêu đề='{title}', Số nút nhanh={quickButtons.Count}, Ô chat={inputVisible}, InputAriaLabel='{chatInputAria}' (thiếu aria-label cho #cafeChatInput).");
             Assert.That(title, Does.Contain("Trợ lý Cafe Nhóm 6"));
             Assert.That(inputVisible, Is.True);
             Assert.That(quickButtons.Count, Is.GreaterThanOrEqualTo(3));
+            Assert.That(chatInputAria, Is.Not.Empty,
+                "Lỗi Accessibility (WCAG): các nút header đều có aria-label nhưng ô nhập #cafeChatInput thiếu thuộc tính aria-label.");
         }
 
         [Test]

@@ -1,6 +1,7 @@
 using CafePolyAutomationTest.Core;
 using CafePolyAutomationTest.Pages;
 using NUnit.Framework;
+using OpenQA.Selenium;
 
 namespace CafePolyAutomationTest.Tests
 {
@@ -46,13 +47,17 @@ namespace CafePolyAutomationTest.Tests
             secPage.OpenForgotPassword();
 
             var formReady = secPage.IsForgotPasswordFormReady();
+            var hasCaptcha = Driver.PageSource.Contains("recaptcha", System.StringComparison.OrdinalIgnoreCase) ||
+                             Driver.PageSource.Contains("turnstile", System.StringComparison.OrdinalIgnoreCase) ||
+                             Driver.FindElements(By.CssSelector("[id*='captcha' i], [class*='captcha' i]")).Count > 0;
             secPage.SubmitEmptyForgotPassword();
             var valMsg = secPage.GetForgotEmailValidationMessage();
             var stayedOnForgot = secPage.CurrentUrl.Contains("/Account/ForgotPassword");
 
-            TestContext.WriteLine($"ACTUAL: FormReady={formReady}, URL='{secPage.CurrentUrl}', Validation='{valMsg}'");
+            TestContext.WriteLine($"ACTUAL: FormReady={formReady}, URL='{secPage.CurrentUrl}', Validation='{valMsg}', HasAntiSpamCaptcha={hasCaptcha}");
             Assert.That(formReady, Is.True);
             Assert.That(stayedOnForgot, Is.True);
+            Assert.That(hasCaptcha, Is.True, "Bảo mật chống spam OTP Gmail: trang /Account/ForgotPassword chưa tích hợp Captcha hoặc xác thực chống gửi OTP hàng loạt.");
         }
 
         [Test]
@@ -67,11 +72,16 @@ namespace CafePolyAutomationTest.Tests
 
             secPage.SubmitMismatchChangePassword(Users.Customer.Password, "Moi@123456", "Lech@999999");
             var errMsg = secPage.GetConfirmPasswordValidationMessage();
+            var newPwdEl = Driver.FindElement(By.Id("NewPassword"));
+            var newPwdMinLen = int.TryParse(newPwdEl.GetAttribute("data-val-length-min"), out var nm) ? nm : 0;
+            var newPwdRegex = newPwdEl.GetAttribute("data-val-regex-pattern") ?? string.Empty;
 
-            TestContext.WriteLine($"ACTUAL: FormReady={ready}, URL='{secPage.CurrentUrl}', Validation='{errMsg}'");
+            TestContext.WriteLine($"ACTUAL: FormReady={ready}, URL='{secPage.CurrentUrl}', Validation='{errMsg}', NewPwdMinLength={newPwdMinLen}, NewPwdRegex='{newPwdRegex}'");
             Assert.That(ready, Is.True);
             Assert.That(secPage.CurrentUrl, Does.Contain("/Account/ChangePassword"));
             Assert.That(errMsg, Does.Contain("không trùng khớp"));
+            Assert.That(newPwdMinLen, Is.GreaterThanOrEqualTo(8),
+                $"Chính sách đổi mật khẩu yếu trên /Account/ChangePassword: #NewPassword chỉ yêu cầu tối thiểu {newPwdMinLen} ký tự (cần >= 8 ký tự kèm độ phức tạp).");
         }
 
         [Test]
